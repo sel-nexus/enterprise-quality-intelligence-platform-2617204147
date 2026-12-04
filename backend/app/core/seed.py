@@ -136,6 +136,56 @@ async def seed_database(db: AsyncDatabase) -> None:
                         'confidenceHighFte': demand['estimatedFte'] + step % 3 + 1,
                         'source': 'Fictional snapshot; Workday and Fieldglass are not connected'}
             await db['capacity_snapshots'].update_one({'_id': snapshot['_id']}, {'$setOnInsert': snapshot}, upsert=True)
+    await seed_platform(db)
     schedule = {"_id": "SCH-1", "name": "Claims weekly regression", "applicationId": "APP-101", "suiteId": "SUITE-201", "environment": "QA", "frequency": "Weekly", "time": "08:00", "timezone": "America/New_York", "status": "Active", "owner": "Maya Patel"}
     if not await db["seed_deletions"].find_one({"_id": "SCH-1"}):
         await db["schedules"].update_one({"_id": "SCH-1"}, {"$setOnInsert": schedule}, upsert=True)
+
+
+async def seed_platform(db: AsyncDatabase) -> None:
+    """Insert fictional platform history without overwriting decisions."""
+    names = ['Planning & Design Agent', 'Test Case Generation Agent', 'Execution Agent',
+             'Autonomous Exploration Test Agent', 'Critic Agent', 'Test Data Agent',
+             'Quality Intelligence Agent', 'Release Readiness Agent']
+    purposes = ['Review planning coverage', 'Propose test cases', 'Summarize execution results',
+                'Describe exploration opportunities', 'Flag evidence gaps', 'Review data readiness',
+                'Summarize quality signals', 'Describe release readiness']
+    records = {'platform_agents': [], 'platform_activity': [], 'platform_reviews': [],
+               'platform_policies': [], 'platform_nodes': [], 'platform_edges': [],
+               'platform_test_data': [], 'platform_integrations': [], 'platform_users': [],
+               'platform_insights': []}
+    for index, name in enumerate(names):
+        agent_id = f'AGENT-{index + 1:02d}'
+        app_id = f'APP-{101 + index % 5}'
+        records['platform_agents'].append({'_id': agent_id, 'name': name, 'purpose': purposes[index],
+            'status': ['Active', 'Idle', 'Learning', 'Disabled'][index % 4], 'executionsToday': 3 + index,
+            'accuracy': 88 + index, 'version': '1.0 sample', 'prompt': 'Sample prompt requires human review.',
+            'policyId': 'POL-01', 'applicationId': app_id})
+        records['platform_activity'].append({'_id': f'ACT-{index + 1:02d}', 'agentId': agent_id,
+            'activity': purposes[index], 'status': ['SUCCESS', 'REVIEW', 'NEW FINDING'][index % 3],
+            'applicationId': app_id, 'time': '2025-05-12 09:30 UTC'})
+    records['platform_reviews'].extend([
+        {'_id': 'REV-01', 'agentId': 'AGENT-05', 'applicationId': 'APP-101', 'finding': 'Claims evidence requires human review', 'status': 'Pending', 'confidence': 0.72, 'history': []},
+        {'_id': 'REV-02', 'agentId': 'AGENT-08', 'applicationId': 'APP-103', 'finding': 'Enrollment readiness requires escalation', 'status': 'Pending', 'confidence': 0.68, 'history': []},
+    ])
+    records['platform_policies'].append({'_id': 'POL-01', 'name': 'Human review of sample findings', 'version': '1.0', 'confidenceThreshold': 0.8, 'escalation': 'EQE leader', 'promptManagement': 'Sample prompt reviewed by a person', 'description': 'Illustrative policy only; no automated enforcement.'})
+    node_types = ['Application', 'API', 'Service', 'Requirement', 'Story', 'Test Case', 'Test Suite', 'Execution', 'Defect', 'Environment', 'Test Data Set', 'Pipeline', 'Deployment', 'Incident', 'Person', 'Team', 'Vendor', 'Policy']
+    for index, kind in enumerate(node_types):
+        node = {'_id': f'NODE-{index + 1:02d}', 'type': kind, 'name': f'Claims {kind}', 'applicationId': 'APP-101'}
+        if kind == 'Application':
+            node['name'] = 'Claims Hub'
+        if kind == 'Test Suite':
+            node['suiteId'] = 'SUITE-201'
+        records['platform_nodes'].append(node)
+        if index:
+            records['platform_edges'].append({'_id': f'EDGE-{index:02d}', 'sourceId': 'NODE-01', 'targetId': node['_id'], 'relation': ['Ownership', 'Dependency', 'Coverage', 'Traceability', 'Causation', 'Impact'][(index - 1) % 6]})
+    for index, (name, segment, owner, _, _, _, _, _, environment, _, _) in enumerate(EXAMPLES):
+        records['platform_test_data'].append({'_id': f'DATA-{index + 1:02d}', 'name': f'{name} masked sample', 'applicationId': f'APP-{101 + index}', 'suiteId': f'SUITE-{201 + index}', 'segment': segment, 'environment': environment, 'dataType': 'Synthetic sample', 'source': 'Fictional', 'sensitivity': 'Non-sensitive example', 'masking': 'Masked', 'synthetic': True, 'refreshDate': '2025-05-01', 'expirationDate': '2026-12-31', 'owner': owner, 'usage': 'Sample regression', 'status': 'Provisioned (simulated)'})
+    systems = ['Azure DevOps', 'qTest', 'Jira', 'Jira Align', 'GitHub', 'GitLab', 'Jenkins', 'Harness', 'Azure Pipelines', 'SonarQube', 'Checkmarx', 'CAST', 'Dynatrace', 'Splunk', 'ServiceNow', 'Power BI', 'Microsoft Teams', 'Slack', 'Azure Entra ID', 'Okta', 'Workday', 'Fieldglass']
+    for index, name in enumerate(systems):
+        records['platform_integrations'].append({'_id': f'INT-{index + 1:02d}', 'name': name, 'systemType': 'Example system', 'owner': 'Platform operations', 'status': 'Error' if index == 2 else 'Connected', 'lastSync': '2025-05-12 (fictional)', 'frequency': 'Daily', 'errorCount': 1 if index == 2 else 0, 'authentication': 'Simulated only', 'objects': 'Sample references', 'retryRules': 'Illustrative', 'audit': 'No connection or sync occurred'})
+    records['platform_users'].append({'_id': 'USER-01', 'name': 'Demo User', 'email': 'demo@example.com', 'role': 'Platform Administrator', 'segment': 'Insurance', 'applicationAccess': 'Claims Hub', 'permissionLevel': 'Demo only', 'status': 'Sample', 'lastLogin': 'Not authenticated', 'authenticationSource': 'None', 'manager': 'Sample manager', 'vendor': False, 'accessReviewDate': '2025-05-12'})
+    records['platform_insights'].append({'_id': 'INS-01', 'name': 'Claims evidence review', 'summary': 'Review sample evidence before the next release.', 'applicationId': 'APP-101', 'source': 'Fictional human-authored recommendation, not AI or measured outcome'})
+    for collection, items in records.items():
+        for item in items:
+            await db[collection].update_one({'_id': item['_id']}, {'$setOnInsert': item}, upsert=True)

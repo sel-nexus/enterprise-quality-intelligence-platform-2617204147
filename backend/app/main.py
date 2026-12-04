@@ -9,6 +9,7 @@ from app.routers.applications import router
 from app.routers.testing import router as testing_router
 from app.routers.quality import router as quality_router
 from app.routers.demand import router as demand_router
+from app.routers.platform import router as platform_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -44,6 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(testing_router)
     app.include_router(quality_router)
     app.include_router(demand_router)
+    app.include_router(platform_router)
 
     @app.get("/api/health", tags=["health"])
     async def health() -> dict[str, str]:

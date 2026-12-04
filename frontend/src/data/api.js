@@ -49,3 +49,7 @@ export const getCapacity = () => request('/api/v1/demand/capacity?limit=100&offs
 export const createDemand = (payload) => request('/api/v1/demand', { method: 'POST', body: JSON.stringify(payload) });
 export const triageDemand = (id, payload) => request(`/api/v1/demand/${encodeURIComponent(id)}/triage`, { method: 'POST', body: JSON.stringify(payload) });
 export const approveDemand = (id, payload) => request(`/api/v1/demand/${encodeURIComponent(id)}/approval`, { method: 'POST', body: JSON.stringify(payload) });
+
+/** Read bounded fictional platform records and persist mock decisions. */
+export const getPlatform = (kind) => request(`/api/v1/platform/${encodeURIComponent(kind)}?limit=100&offset=0`);
+export const decidePlatformReview = (id, payload) => request(`/api/v1/platform/reviews/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify(payload) });

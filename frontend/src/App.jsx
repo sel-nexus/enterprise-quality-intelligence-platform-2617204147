@@ -7,6 +7,7 @@ import Applications from './pages/Applications';
 import Testing from './pages/Testing';
 import Quality from './pages/Quality';
 import Demand from './pages/Demand';
+import Platform from './pages/Platform';
 import { personaViews } from './data/fixtures';
 import { useParams } from 'react-router-dom';
 
@@ -42,6 +43,13 @@ export default function App() {
             <Route path="/governance" element={<Quality view="governance" />} />
             <Route path="/governance/:procedureId" element={<Quality view="procedure" />} />
             <Route path="/post-deployment" element={<Quality view="outcomes" />} />
+            <Route path="/ai-agents" element={<Platform view="agents" />} />
+            <Route path="/knowledge-graph" element={<Platform view="graph" />} />
+            <Route path="/test-data" element={<Platform view="data" />} />
+            <Route path="/integrations" element={<Platform view="integrations" />} />
+            <Route path="/quality-intelligence" element={<Platform view="insights" />} />
+            <Route path="/administration" element={<Platform view="admin" />} />
+            <Route path="/profile" element={<Platform view="profile" />} />
             <Route path="/demand" element={<Demand />} />
             <Route path="/demand/:view" element={<Demand />} />
             <Route path="/demand/:view/:section" element={<Demand />} />

@@ -187,6 +187,44 @@ describe('quality API screens', () => {
   });
 });
 
+describe('platform API screens', () => {
+  it('loads an agent, records a mock decision, and displays its audit', async () => {
+    const user = userEvent.setup();
+    let reviews = [{ id: 'REV-01', finding: 'Evidence requires review', applicationId: 'APP-101', status: 'Pending', confidence: 0.72, history: [] }];
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (options.method === 'POST') {
+        reviews = [{ ...reviews[0], status: 'Approved', history: [{ ...JSON.parse(options.body), at: 'today' }] }];
+        return { ok: true, status: 200, json: async () => reviews[0] };
+      }
+      const items = url.includes('/agents?') ? [{ id: 'AGENT-01', name: 'Planning & Design Agent', purpose: 'Sample planning', status: 'Idle', executionsToday: 3, accuracy: 90, version: '1', prompt: 'Sample', applicationId: 'APP-101' }] : url.includes('/reviews?') ? reviews : [];
+      return { ok: true, status: 200, json: async () => ({ items, total: items.length }) };
+    }));
+    window.history.replaceState({}, '', '/ai-agents');
+    render(<App />);
+    expect(await screen.findByText(/Planning & Design Agent/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Decision reason'), 'Reviewed evidence');
+    await user.click(screen.getByRole('button', { name: 'Approved' }));
+    expect(await screen.findByText(/Reviewed evidence/)).toBeInTheDocument();
+    expect(fetch.mock.calls.some(([url, options]) => url.endsWith('/reviews/REV-01/decision') && options.method === 'POST')).toBe(true);
+  });
+  it('disables mock decisions for read-only users and shows errors when offline', async () => {
+    localStorage.setItem('eqip.workspace.v1', JSON.stringify({ persona: 'Read Only User' }));
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const items = url.includes('/reviews?') ? [{ id: 'REV-01', finding: 'Review example', applicationId: 'APP-101', status: 'Pending', confidence: 0.7, history: [] }] : [];
+      return { ok: true, status: 200, json: async () => ({ items, total: items.length }) };
+    }));
+    window.history.replaceState({}, '', '/ai-agents');
+    const rendered = render(<App />);
+    expect(await screen.findByRole('button', { name: 'Approved' })).toBeDisabled();
+    expect(screen.getByText(/UI-only, not authentication or authorization/)).toBeInTheDocument();
+    rendered.unmount();
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('service unavailable');
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
+});
+
 describe('demand API screens', () => {
   it('submits an intake and shows the persisted response', async () => {
     const user = userEvent.setup();

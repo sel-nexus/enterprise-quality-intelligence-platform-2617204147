@@ -154,7 +154,7 @@
       "label": "seed_database()",
       "file_type": "code",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175,11 +175,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_core_seed_rationale_23",
+      "id": "backend_app_core_seed_rationale_24",
       "label": "Insert each original example only if its identity is absent.",
       "file_type": "rationale",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -195,7 +195,7 @@
       "label": "create_app()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast"
     },
@@ -212,7 +212,7 @@
       "label": "lifespan()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "_callable": true,
       "_origin": "ast"
     },
@@ -221,7 +221,7 @@
       "label": "health()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L45",
+      "source_location": "L49",
       "_callable": true,
       "_origin": "ast"
     },
@@ -234,11 +234,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_main_rationale_14",
+      "id": "backend_app_main_rationale_15",
       "label": "Create an API instance with isolated configuration.",
       "file_type": "rationale",
       "source_file": "backend/app/main.py",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "ast"
     },
     {
@@ -399,6 +399,167 @@
       "file_type": "rationale",
       "source_file": "backend/app/repositories/applications.py",
       "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand",
+      "label": "demand.py",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository",
+      "label": "DemandRepository",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L7",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_py_asyncdatabase",
+      "label": "AsyncDatabase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_get",
+      "label": ".get()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_application",
+      "label": ".application()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_create",
+      "label": ".create()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_update",
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L32",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_demandrepository_capacity",
+      "label": ".capacity()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_1",
+      "label": "Read and persist demand and capacity records in MongoDB.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_8",
+      "label": "Provide bounded queries and atomic single-document updates.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_11",
+      "label": "Bind the shared database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_15",
+      "label": "Return a stable page with the total count.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_20",
+      "label": "Find a demand record by identifier.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_24",
+      "label": "Find the referenced application.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_28",
+      "label": "Insert and re-query a demand record.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_33",
+      "label": "Atomically update state and append an audit event.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_demand_rationale_39",
+      "label": "Return a bounded page of capacity snapshots.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L39",
       "_origin": "ast"
     },
     {
@@ -819,6 +980,190 @@
       "file_type": "rationale",
       "source_file": "backend/app/routers/applications.py",
       "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand",
+      "label": "demand.py",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_service",
+      "label": "service()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_py_asyncdatabase",
+      "label": "AsyncDatabase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_invoke",
+      "label": "invoke()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_py_get",
+      "label": "get",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_capacity",
+      "label": "capacity()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_py_database",
+      "label": "Database",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_listing",
+      "label": "listing()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L34",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_py_post",
+      "label": "post",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_create",
+      "label": "create()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_detail",
+      "label": "detail()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_triage",
+      "label": "triage()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_approve",
+      "label": "approve()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L58",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_1",
+      "label": "Expose demand intake, decisions and illustrative capacity snapshots.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_15",
+      "label": "Construct a demand service for the active database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_20",
+      "label": "Translate a missing linked record into an HTTP 404.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_29",
+      "label": "Read a bounded page of fictional capacity snapshots.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_35",
+      "label": "Read a bounded page of demand records.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_41",
+      "label": "Persist a new validated intake with a linked application.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_47",
+      "label": "Read a demand record and its audit history.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_53",
+      "label": "Persist a demonstrative status change.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_demand_rationale_59",
+      "label": "Persist a demonstrative approval, not an authenticated decision.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L59",
       "_origin": "ast"
     },
     {
@@ -1299,7 +1644,7 @@
       "_origin": "ast"
     },
     {
-      "id": "model_validator",
+      "id": "backend_app_schemas_applications_py_model_validator",
       "label": "model_validator",
       "file_type": "code",
       "source_file": "",
@@ -1399,6 +1744,126 @@
       "file_type": "rationale",
       "source_file": "backend/app/schemas/applications.py",
       "source_location": "L71",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand",
+      "label": "demand.py",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_intakeinput",
+      "label": "IntakeInput",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L11",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_py_basemodel",
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_py_model_validator",
+      "label": "model_validator",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_intakeinput_check_dates",
+      "label": ".check_dates()",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L37",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_triageinput",
+      "label": "TriageInput",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L44",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_approvalinput",
+      "label": "ApprovalInput",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_approvalinput_check_commitment",
+      "label": ".check_commitment()",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_1",
+      "label": "Validate fictional demand intake and decision requests.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_12",
+      "label": "Capture a validated request without accepting server-owned state.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_38",
+      "label": "Reject a go-live date before the request date.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_45",
+      "label": "Capture a status transition and its demonstrative audit reason.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_53",
+      "label": "Capture a fictional approval decision and commitment.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_demand_rationale_62",
+      "label": "Prevent non-approved decisions from claiming committed capacity.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L62",
       "_origin": "ast"
     },
     {
@@ -1722,6 +2187,202 @@
       "file_type": "rationale",
       "source_file": "backend/app/services/applications.py",
       "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand",
+      "label": "demand.py",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demanderror",
+      "label": "DemandError",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L8",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_py_exception",
+      "label": "Exception",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice",
+      "label": "DemandService",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L12",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L15",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_public",
+      "label": ".public()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_get",
+      "label": ".get()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_create",
+      "label": ".create()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_triage",
+      "label": ".triage()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_approve",
+      "label": ".approve()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L56",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_demandservice_capacity",
+      "label": ".capacity()",
+      "file_type": "code",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L66",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_1",
+      "label": "Coordinate fictional demand intake and capacity reporting.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_9",
+      "label": "Signal a missing demand or linked application.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_13",
+      "label": "Manage persisted records without claiming enterprise authorization.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_16",
+      "label": "Bind the data repository.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_21",
+      "label": "Expose a string identifier without altering the document.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_25",
+      "label": "Return a bounded demand page.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_30",
+      "label": "Return a stored demand or signal a missing record.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_37",
+      "label": "Validate the application link and persist a new intake.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_49",
+      "label": "Record a workflow status change and audit event.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_57",
+      "label": "Record a mock decision, commitment, and audit event atomically.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_demand_rationale_67",
+      "label": "Return stored fictional forecast snapshots with bounded pagination.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L67",
       "_origin": "ast"
     },
     {
@@ -2342,6 +3003,194 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_demand",
+      "label": "test_demand.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_api",
+      "label": "api()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L13",
+      "_py_fixture": "?",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_payload",
+      "label": "payload()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_py_asyncio",
+      "label": "asyncio",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_test_seed_pages_capacity_and_linked_application",
+      "label": "test_seed_pages_capacity_and_linked_application()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_test_invalid_page_bounds",
+      "label": "test_invalid_page_bounds()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L55",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_test_create_triage_approval_and_restart_persistence",
+      "label": "test_create_triage_approval_and_restart_persistence()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_test_rejects_invalid_and_missing_writes_without_mutation",
+      "label": "test_rejects_invalid_and_missing_writes_without_mutation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_rationale_1",
+      "label": "Exercise demand HTTP routes with an isolated real Mongo database.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_rationale_14",
+      "label": "Start a seeded application and remove its uniquely named database.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_rationale_30",
+      "label": "Build a valid intake referencing a seeded application.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service",
+      "label": "test_demand_service.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_service",
+      "label": "service()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L14",
+      "_py_fixture": "?",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_py_asyncio",
+      "label": "asyncio",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_test_pages_and_missing_record",
+      "label": "test_pages_and_missing_record()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "label": "test_decision_branches_and_audit()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_test_create_validates_application_reference",
+      "label": "test_create_validates_application_reference()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L57",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_rationale_1",
+      "label": "Exercise demand service branches with real isolated MongoDB.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_demand_service_rationale_15",
+      "label": "Provide seeded service data and clean it up afterward.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_quality",
       "label": "test_quality.py",
       "file_type": "code",
@@ -2825,6 +3674,14 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_e2e_demand_spec",
+      "label": "demand.spec.js",
+      "file_type": "code",
+      "source_file": "frontend/e2e/demand.spec.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_overview_spec",
       "label": "overview.spec.js",
       "file_type": "code",
@@ -3295,7 +4152,7 @@
       "label": "OverviewRoute()",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -3305,7 +4162,7 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -3371,7 +4228,7 @@
       "label": "Shell()",
       "file_type": "code",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L17",
+      "source_location": "L20",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -3581,6 +4438,51 @@
       "file_type": "code",
       "source_file": "frontend/src/data/api.js",
       "source_location": "L44",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_getdemand",
+      "label": "getDemand()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L47",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_getcapacity",
+      "label": "getCapacity()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_createdemand",
+      "label": "createDemand()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_triagedemand",
+      "label": "triageDemand()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_approvedemand",
+      "label": "approveDemand()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L51",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3893,6 +4795,82 @@
       "file_type": "code",
       "source_file": "frontend/src/pages/Applications.jsx",
       "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand",
+      "label": "Demand.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_links",
+      "label": "links",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_requesttypes",
+      "label": "requestTypes",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_statuses",
+      "label": "statuses",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_initial",
+      "label": "initial",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_demand",
+      "label": "Demand()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_demand_submit",
+      "label": "submit()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L53",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_demand_decide",
+      "label": "decide()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L67",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_demand_demand_change",
+      "label": "change()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L82",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4254,7 +5232,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4265,7 +5243,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4280,12 +5258,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_core_seed_rationale_23",
+      "source": "backend_app_core_seed_rationale_24",
       "target": "backend_app_core_seed_seed_database",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4357,11 +5335,22 @@
     },
     {
       "source": "backend_app_main",
+      "target": "backend_app_routers_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_main",
       "target": "backend_app_main_create_app",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4372,7 +5361,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4383,7 +5372,7 @@
       "context": "return_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4393,7 +5382,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4403,7 +5392,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L45",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4415,7 +5404,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/app/main.py",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4430,12 +5419,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_main_rationale_14",
+      "source": "backend_app_main_rationale_15",
       "target": "backend_app_main_create_app",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4652,6 +5641,198 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/repositories/applications.py",
       "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository_init",
+      "target": "backend_app_repositories_demand_py_asyncdatabase",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_get",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_application",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_create",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_update",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository",
+      "target": "backend_app_repositories_demand_demandrepository_capacity",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_demandrepository_create",
+      "target": "backend_app_repositories_demand_demandrepository_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_1",
+      "target": "backend_app_repositories_demand",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_8",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_11",
+      "target": "backend_app_repositories_demand_demandrepository_init",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_15",
+      "target": "backend_app_repositories_demand_demandrepository_list",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_20",
+      "target": "backend_app_repositories_demand_demandrepository_get",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_24",
+      "target": "backend_app_repositories_demand_demandrepository_application",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_28",
+      "target": "backend_app_repositories_demand_demandrepository_create",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_33",
+      "target": "backend_app_repositories_demand_demandrepository_update",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_demand_rationale_39",
+      "target": "backend_app_repositories_demand_demandrepository_capacity",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/demand.py",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -5284,6 +6465,528 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/routers/applications.py",
       "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_core_database",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_repositories_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_schemas_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_services_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_service",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_routers_demand_py_asyncdatabase",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_capacity",
+      "target": "backend_app_routers_demand_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_capacity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_capacity",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_listing",
+      "target": "backend_app_routers_demand_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_listing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_listing",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_routers_demand_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_create",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_detail",
+      "target": "backend_app_routers_demand_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_detail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_detail",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_routers_demand_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_triage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_routers_demand_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_routers_demand_approve",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_routers_demand_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_capacity",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_listing",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_detail",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_detail",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_routers_demand_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_1",
+      "target": "backend_app_routers_demand",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_15",
+      "target": "backend_app_routers_demand_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_20",
+      "target": "backend_app_routers_demand_invoke",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_29",
+      "target": "backend_app_routers_demand_capacity",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_35",
+      "target": "backend_app_routers_demand_listing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_41",
+      "target": "backend_app_routers_demand_create",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_47",
+      "target": "backend_app_routers_demand_detail",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_53",
+      "target": "backend_app_routers_demand_triage",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_rationale_59",
+      "target": "backend_app_routers_demand_approve",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6524,7 +8227,7 @@
     },
     {
       "source": "backend_app_schemas_applications_applicationpatch_require_changes",
-      "target": "model_validator",
+      "target": "backend_app_schemas_applications_py_model_validator",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/schemas/applications.py",
@@ -6670,6 +8373,168 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/schemas/applications.py",
       "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_intakeinput",
+      "target": "backend_app_schemas_demand_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_intakeinput_check_dates",
+      "target": "backend_app_schemas_demand_py_model_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_intakeinput",
+      "target": "backend_app_schemas_demand_intakeinput_check_dates",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_triageinput",
+      "target": "backend_app_schemas_demand_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_approvalinput",
+      "target": "backend_app_schemas_demand_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_approvalinput_check_commitment",
+      "target": "backend_app_schemas_demand_py_model_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_approvalinput",
+      "target": "backend_app_schemas_demand_approvalinput_check_commitment",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_1",
+      "target": "backend_app_schemas_demand",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_12",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_38",
+      "target": "backend_app_schemas_demand_intakeinput_check_dates",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_45",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_53",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_demand_rationale_62",
+      "target": "backend_app_schemas_demand_approvalinput_check_commitment",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/demand.py",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7185,6 +9050,402 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/services/applications.py",
       "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_repositories_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_schemas_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demanderror",
+      "target": "backend_app_services_demand_py_exception",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_init",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_get",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_create",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_create",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_triage",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_triage",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_approve",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_approve",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_services_demand_demandservice_capacity",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_list",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_get",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_get",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_create",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_create",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_triage",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_triage",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_approve",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_approve",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice_capacity",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_1",
+      "target": "backend_app_services_demand",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_9",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_13",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_16",
+      "target": "backend_app_services_demand_demandservice_init",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_21",
+      "target": "backend_app_services_demand_demandservice_public",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_25",
+      "target": "backend_app_services_demand_demandservice_list",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_30",
+      "target": "backend_app_services_demand_demandservice_get",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_37",
+      "target": "backend_app_services_demand_demandservice_create",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_49",
+      "target": "backend_app_services_demand_demandservice_triage",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_57",
+      "target": "backend_app_services_demand_demandservice_approve",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_rationale_67",
+      "target": "backend_app_services_demand_demandservice_capacity",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8403,6 +10664,365 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_demand",
+      "target": "backend_app_core_config",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_app_main",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_api",
+      "target": "backend_tests_test_demand_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_api",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_payload",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_seed_pages_capacity_and_linked_application",
+      "target": "backend_tests_test_demand_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_test_seed_pages_capacity_and_linked_application",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_invalid_page_bounds",
+      "target": "backend_tests_test_demand_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_invalid_page_bounds",
+      "target": "backend_tests_test_demand_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_invalid_page_bounds",
+      "target": "backend_tests_test_demand_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_test_invalid_page_bounds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_create_triage_approval_and_restart_persistence",
+      "target": "backend_tests_test_demand_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_test_create_triage_approval_and_restart_persistence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_rejects_invalid_and_missing_writes_without_mutation",
+      "target": "backend_tests_test_demand_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_tests_test_demand_test_rejects_invalid_and_missing_writes_without_mutation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_create_triage_approval_and_restart_persistence",
+      "target": "backend_tests_test_demand_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_rejects_invalid_and_missing_writes_without_mutation",
+      "target": "backend_tests_test_demand_payload",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_rationale_1",
+      "target": "backend_tests_test_demand",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_rationale_14",
+      "target": "backend_tests_test_demand_api",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_rationale_30",
+      "target": "backend_tests_test_demand_payload",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_core_seed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_repositories_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_schemas_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_services_demand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_service",
+      "target": "backend_tests_test_demand_service_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_tests_test_demand_service_service",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_pages_and_missing_record",
+      "target": "backend_tests_test_demand_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_tests_test_demand_service_test_pages_and_missing_record",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "target": "backend_tests_test_demand_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_create_validates_application_reference",
+      "target": "backend_tests_test_demand_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_tests_test_demand_service_test_create_validates_application_reference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_rationale_1",
+      "target": "backend_tests_test_demand_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_rationale_15",
+      "target": "backend_tests_test_demand_service_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_quality",
       "target": "backend_app_core_config",
       "relation": "imports_from",
@@ -9395,6 +12015,17 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_e2e_demand_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/demand.spec.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_e2e_overview_spec",
       "target": "ref_playwright_test",
       "relation": "imports_from",
@@ -10006,7 +12637,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_data_fixtures",
+      "target": "frontend_src_pages_demand",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -10017,18 +12648,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_data_fixtures_personaviews",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/App.jsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_app",
-      "target": "ref_react_router_dom",
+      "target": "frontend_src_data_fixtures",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -10039,11 +12659,33 @@
     },
     {
       "source": "frontend_src_app",
+      "target": "frontend_src_data_fixtures_personaviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
       "target": "frontend_src_app_overviewroute",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10053,7 +12695,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10064,7 +12706,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10268,7 +12910,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L17",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10571,6 +13213,56 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_getdemand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_getcapacity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_createdemand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_triagedemand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_approvedemand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_data_api_getapplications",
       "target": "frontend_src_data_api_request",
       "relation": "calls",
@@ -10732,6 +13424,61 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/api.js",
       "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_getdemand",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_getcapacity",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_createdemand",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_triagedemand",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_approvedemand",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11734,6 +14481,284 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_pages_demand",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_components_primitives",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_components_primitives_panel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_context_workspacecontext",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_context_workspacecontext_useworkspace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_store_cansaveaction",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_fixtures",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_fixtures_segments",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_approvedemand",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_createdemand",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_getapplications",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_getcapacity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_getdemand",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_data_api_triagedemand",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_pages_demand_links",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_pages_demand_requesttypes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_pages_demand_statuses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_pages_demand_initial",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand",
+      "target": "frontend_src_pages_demand_demand",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_pages_demand_demand_submit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_pages_demand_demand_decide",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_pages_demand_demand_change",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_pages_demand_demand_decide",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_pages_overview",
       "target": "ref_react",
       "relation": "imports_from",
@@ -12708,6 +15733,17 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app",
+      "target": "frontend_src_pages_demand_demand",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_main",
       "target": "frontend_src_app_app",
       "relation": "imports",
@@ -12836,6 +15872,83 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/routers/applications.py",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_core_database_get_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13005,6 +16118,50 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_services_quality",
       "target": "backend_app_repositories_quality_qualityrepository",
       "relation": "imports",
@@ -13133,6 +16290,105 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/tests/test_applications.py",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_app_core_config_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand",
+      "target": "backend_app_main_create_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_core_seed_seed_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13319,7 +16575,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L18",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13330,7 +16586,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13518,6 +16774,94 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/pages/Applications.jsx",
       "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_context_workspacecontext_useworkspace",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_store_cansaveaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_getdemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_getcapacity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_getapplications",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_createdemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_triagedemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_data_api_approvedemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13737,7 +17081,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13748,7 +17092,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L32",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13825,7 +17191,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -13947,6 +17313,72 @@
       "confidence_score": 0.95,
       "source_file": "backend/app/routers/applications.py",
       "source_location": "L43",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L16",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_approve",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L58",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_create",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L40",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_triage",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L52",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_invoke",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L23",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_demand_service",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/demand.py",
+      "source_location": "L14",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -14112,6 +17544,50 @@
       "confidence_score": 0.95,
       "source_file": "backend/app/services/applications.py",
       "source_location": "L37",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L15",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L56",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L36",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_demand_demandservice",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/demand.py",
+      "source_location": "L48",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -14332,6 +17808,105 @@
       "confidence_score": 0.95,
       "source_file": "backend/tests/test_applications.py",
       "source_location": "L62",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_api",
+      "target": "backend_app_core_config_settings",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L17",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_service",
+      "target": "backend_app_repositories_demand_demandrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "target": "backend_app_schemas_demand_approvalinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L45",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_create_validates_application_reference",
+      "target": "backend_app_schemas_demand_intakeinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L60",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "target": "backend_app_schemas_demand_triageinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L42",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_pages_and_missing_record",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L35",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_decision_branches_and_audit",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L50",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_test_create_validates_application_reference",
+      "target": "backend_app_services_demand_demanderror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L62",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_service",
+      "target": "backend_app_services_demand_demandservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L21",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -14607,7 +18182,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/main.py",
-      "source_location": "L32",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14644,6 +18219,42 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_applications.py",
       "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_api",
+      "target": "backend_app_main_create_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_test_create_triage_approval_and_restart_persistence",
+      "target": "backend_app_main_create_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_demand.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_demand_service_service",
+      "target": "backend_app_core_seed_seed_database",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_demand_service.py",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14751,7 +18362,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14763,7 +18374,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14775,7 +18386,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14787,7 +18398,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14799,7 +18410,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14811,7 +18422,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L39",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app",
+      "target": "frontend_src_pages_demand_demand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14884,6 +18507,54 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/pages/Applications.jsx",
       "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand",
+      "target": "frontend_src_components_primitives_panel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand_submit",
+      "target": "frontend_src_data_api_createdemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand_decide",
+      "target": "frontend_src_data_api_triagedemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_demand_demand_decide",
+      "target": "frontend_src_data_api_approvedemand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Demand.jsx",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15240,6 +18911,19 @@
       "_tgt": "backend_app_repositories_applications_py_any"
     },
     {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_services_quality_qualityservice_init",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_quality_qualityservice_init",
+      "_tgt": "backend_app_repositories_quality_qualityrepository"
+    },
+    {
       "source": "backend_app_repositories_testing_testingrepository",
       "target": "backend_app_services_testing_testingservice_init",
       "relation": "references",
@@ -15249,8 +18933,8 @@
       "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_testing_testingservice_init",
-      "_tgt": "backend_app_repositories_testing_testingrepository"
+      "_src": "backend_app_repositories_testing_testingrepository",
+      "_tgt": "backend_app_services_testing_testingservice_init"
     },
     {
       "source": "backend_app_routers_applications_py_get",
@@ -15370,6 +19054,110 @@
       "_tgt": "patch"
     },
     {
+      "source": "backend_app_routers_quality_py_get",
+      "target": "backend_app_routers_quality_detail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_detail",
+      "_tgt": "backend_app_routers_quality_py_get"
+    },
+    {
+      "source": "backend_app_routers_quality_py_get",
+      "target": "backend_app_routers_quality_listing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_listing",
+      "_tgt": "backend_app_routers_quality_py_get"
+    },
+    {
+      "source": "backend_app_routers_quality_py_kind",
+      "target": "backend_app_routers_quality_detail",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_detail",
+      "_tgt": "backend_app_routers_quality_py_kind"
+    },
+    {
+      "source": "backend_app_routers_quality_py_database",
+      "target": "backend_app_routers_quality_detail",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_detail",
+      "_tgt": "backend_app_routers_quality_py_database"
+    },
+    {
+      "source": "backend_app_routers_quality_py_database",
+      "target": "backend_app_routers_quality_review",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_review",
+      "_tgt": "backend_app_routers_quality_py_database"
+    },
+    {
+      "source": "backend_app_routers_quality_py_database",
+      "target": "backend_app_routers_quality_waiver",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_waiver",
+      "_tgt": "backend_app_routers_quality_py_database"
+    },
+    {
+      "source": "backend_app_routers_quality_py_post",
+      "target": "backend_app_routers_quality_review",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_review",
+      "_tgt": "backend_app_routers_quality_py_post"
+    },
+    {
+      "source": "backend_app_routers_quality_py_post",
+      "target": "backend_app_routers_quality_waiver",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_quality_waiver",
+      "_tgt": "backend_app_routers_quality_py_post"
+    },
+    {
       "source": "backend_app_routers_testing_py_get",
       "target": "backend_app_routers_testing_detail",
       "relation": "references",
@@ -15394,6 +19182,19 @@
       "_origin": "ast",
       "_src": "backend_app_routers_testing_listing",
       "_tgt": "backend_app_routers_testing_py_get"
+    },
+    {
+      "source": "backend_app_routers_testing_py_kind",
+      "target": "backend_app_routers_testing_detail",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_detail",
+      "_tgt": "backend_app_routers_testing_py_kind"
     },
     {
       "source": "backend_app_routers_testing_py_database",
@@ -15496,8 +19297,8 @@
       "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_routers_testing_schedule_action",
-      "_tgt": "backend_app_routers_testing_py_database"
+      "_src": "backend_app_routers_testing_py_database",
+      "_tgt": "backend_app_routers_testing_schedule_action"
     },
     {
       "source": "backend_app_routers_testing_py_post",
@@ -15548,8 +19349,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_app_routers_testing_schedule_action",
-      "_tgt": "backend_app_routers_testing_py_post"
+      "_src": "backend_app_routers_testing_py_post",
+      "_tgt": "backend_app_routers_testing_schedule_action"
     },
     {
       "source": "put",
@@ -15617,17 +19418,30 @@
       "_tgt": "backend_app_services_applications_applicationservice_update"
     },
     {
-      "source": "model_validator",
-      "target": "backend_app_schemas_applications_applicationpatch_require_changes",
+      "source": "backend_app_schemas_quality_decisioninput",
+      "target": "backend_app_services_quality_qualityservice_review",
       "relation": "references",
+      "context": "parameter_type",
       "confidence": "EXTRACTED",
-      "source_file": "backend/app/schemas/applications.py",
-      "source_location": "L46",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L35",
       "weight": 1.0,
-      "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_app_schemas_applications_applicationpatch_require_changes",
-      "_tgt": "model_validator"
+      "_src": "backend_app_services_quality_qualityservice_review",
+      "_tgt": "backend_app_schemas_quality_decisioninput"
+    },
+    {
+      "source": "backend_app_schemas_quality_waiverinput",
+      "target": "backend_app_services_quality_qualityservice_waive",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_quality_qualityservice_waive",
+      "_tgt": "backend_app_schemas_quality_waiverinput"
     },
     {
       "source": "backend_app_schemas_testing_scheduleinput",
@@ -15639,8 +19453,8 @@
       "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_testing_testingservice_save_schedule",
-      "_tgt": "backend_app_schemas_testing_scheduleinput"
+      "_src": "backend_app_schemas_testing_scheduleinput",
+      "_tgt": "backend_app_services_testing_testingservice_save_schedule"
     },
     {
       "source": "field_validator",
@@ -15665,8 +19479,8 @@
       "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_testing_testingservice_save_asset",
-      "_tgt": "backend_app_schemas_testing_assetinput"
+      "_src": "backend_app_schemas_testing_assetinput",
+      "_tgt": "backend_app_services_testing_testingservice_save_asset"
     },
     {
       "source": "backend_app_services_applications_py_any",
@@ -15890,6 +19704,331 @@
       "_tgt": "backend_tests_test_applications_py_fixture"
     },
     {
+      "source": "backend_tests_test_quality_py_fixture",
+      "target": "backend_tests_test_quality_api",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_api",
+      "_tgt": "backend_tests_test_quality_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_bounded_lists_and_linked_details",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_bounded_lists_and_linked_details",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_asyncio",
+      "target": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "_tgt": "backend_tests_test_quality_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_py_parametrize",
+      "target": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "_tgt": "backend_tests_test_quality_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_list_returns_stable_pages_and_empty_page",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_list_returns_stable_pages_and_empty_page",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_asyncio",
+      "target": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L136",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "_tgt": "backend_tests_test_quality_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_fixture",
+      "target": "backend_tests_test_quality_service_quality_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_quality_service",
+      "_tgt": "backend_tests_test_quality_service_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_parametrize",
+      "target": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "_tgt": "backend_tests_test_quality_service_py_parametrize"
+    },
+    {
+      "source": "backend_tests_test_quality_service_py_parametrize",
+      "target": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "_tgt": "backend_tests_test_quality_service_py_parametrize"
+    },
+    {
       "source": "backend_tests_test_testing_py_fixture",
       "target": "backend_tests_test_testing_api",
       "relation": "references",
@@ -15912,8 +20051,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_test_asset_lifecycle_and_conflicts",
-      "_tgt": "backend_tests_test_testing_py_asyncio"
+      "_src": "backend_tests_test_testing_py_asyncio",
+      "_tgt": "backend_tests_test_testing_test_asset_lifecycle_and_conflicts"
     },
     {
       "source": "backend_tests_test_testing_py_asyncio",
@@ -15925,8 +20064,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_test_lists_detail_filters_and_validation",
-      "_tgt": "backend_tests_test_testing_py_asyncio"
+      "_src": "backend_tests_test_testing_py_asyncio",
+      "_tgt": "backend_tests_test_testing_test_lists_detail_filters_and_validation"
     },
     {
       "source": "backend_tests_test_testing_py_asyncio",
@@ -15938,8 +20077,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_test_persistence_and_idempotent_seed_across_lifespans",
-      "_tgt": "backend_tests_test_testing_py_asyncio"
+      "_src": "backend_tests_test_testing_py_asyncio",
+      "_tgt": "backend_tests_test_testing_test_persistence_and_idempotent_seed_across_lifespans"
     },
     {
       "source": "backend_tests_test_testing_py_asyncio",
@@ -15951,8 +20090,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_test_schedule_lifecycle_and_invalid_writes",
-      "_tgt": "backend_tests_test_testing_py_asyncio"
+      "_src": "backend_tests_test_testing_py_asyncio",
+      "_tgt": "backend_tests_test_testing_test_schedule_lifecycle_and_invalid_writes"
     },
     {
       "source": "backend_tests_test_testing_service_py_fixture",
@@ -15964,8 +20103,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_service_svc",
-      "_tgt": "backend_tests_test_testing_service_py_fixture"
+      "_src": "backend_tests_test_testing_service_py_fixture",
+      "_tgt": "backend_tests_test_testing_service_svc"
     },
     {
       "source": "backend_tests_test_testing_service_py_asyncio",
@@ -15977,8 +20116,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_service_test_asset_operations_and_conflicts",
-      "_tgt": "backend_tests_test_testing_service_py_asyncio"
+      "_src": "backend_tests_test_testing_service_py_asyncio",
+      "_tgt": "backend_tests_test_testing_service_test_asset_operations_and_conflicts"
     },
     {
       "source": "backend_tests_test_testing_service_py_asyncio",
@@ -15990,8 +20129,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_service_test_relationships_and_read_errors",
-      "_tgt": "backend_tests_test_testing_service_py_asyncio"
+      "_src": "backend_tests_test_testing_service_py_asyncio",
+      "_tgt": "backend_tests_test_testing_service_test_relationships_and_read_errors"
     },
     {
       "source": "backend_tests_test_testing_service_py_asyncio",
@@ -16003,15 +20142,15 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_testing_service_test_schedule_operations_and_missing_cases",
-      "_tgt": "backend_tests_test_testing_service_py_asyncio"
+      "_src": "backend_tests_test_testing_service_py_asyncio",
+      "_tgt": "backend_tests_test_testing_service_test_schedule_operations_and_missing_cases"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-04T18:18:18.761821+00:00",
+    "built_at": "2026-12-04T18:22:32.028171+00:00",
     "version": "graph_update-v1",
     "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T65digiai0000002104122617204147/developer",
     "force": true,
-    "files_scanned": 54
+    "files_scanned": 62
   }
 }
