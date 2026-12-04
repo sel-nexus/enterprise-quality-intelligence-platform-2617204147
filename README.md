@@ -1,6 +1,6 @@
-# EQIP demonstration: application inventory slice
+# EQIP demonstration: application inventory and testing
 
-This is a fictional demo, not a secure enterprise deployment. Application inventory is stored in MongoDB through FastAPI; the overview's stored-application count is database-backed. Other dashboard metrics, linked test assets, executions, schedules, personas and external integrations remain simulated. Test/scheduling examples and preferences remain in browser storage and are not synchronized with application edits. Mock persona controls are presentation only: the API has **no authentication or authorization**. Do not expose it or store real or sensitive data.
+This is a fictional demo, not a secure enterprise deployment. Applications, test assets, suites, execution history and schedules are stored in MongoDB through FastAPI; the overview's stored-application count is database-backed. Other dashboard metrics and external integrations remain simulated. Schedules are records only: no jobs run and no notifications are sent. Persona preferences remain in browser storage; mock persona controls are presentation only and the API has **no authentication or authorization**. Do not expose it or store real or sensitive data.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-In `frontend/`, run `npm install` and `npm run dev`. Vite proxies `/api` to `http://127.0.0.1:8000`; override `VITE_PROXY_TARGET` for another backend. The browser defaults to same-origin requests; `VITE_API_BASE_URL` can be set at build time for a different origin. If used cross-origin, configure `CORS_ORIGINS` on the backend. `MONGODB_URI` selects the Mongo server, `MONGODB_DB` selects the database, and `SEED_ON_STARTUP` controls idempotent fictional seed records. API documentation is at `/docs` on the backend. Storage failures show an error; application inventory never falls back to local data.
+In `frontend/`, run `npm install` and `npm run dev`. Vite proxies `/api` to `http://127.0.0.1:8000`; override `VITE_PROXY_TARGET` for another backend. The browser defaults to same-origin requests; `VITE_API_BASE_URL` can be set at build time for a different origin. If used cross-origin, configure `CORS_ORIGINS` on the backend. `MONGODB_URI` selects the Mongo server, `MONGODB_DB` selects the database, and `SEED_ON_STARTUP` controls idempotent fictional seed records. API documentation is at `/docs` on the backend. API failures show an error; application inventory and testing records never fall back to local data. Testing lists and application-linked details show at most the first 100 records per collection; filters and derived counts apply to those loaded records. The API supports bounded pages and relationship filters.
 
 ## Compose and deployment
 
@@ -23,4 +23,4 @@ For deployment, host the SPA and FastAPI separately and configure a same-origin 
 
 ## Verify
 
-With a real local MongoDB running, from `backend/` run `PYTHONPATH=. "$HOME/venvs/eqip/bin/python" -m pytest -q tests/test_applications.py` after installing requirements in that fresh environment. Tests create and remove a uniquely named test database; override `TEST_MONGODB_URI` if needed. From `frontend/` run `npm test` and `npm run build`. Playwright specs are in `frontend/e2e`; they require running frontend and backend services and a real MongoDB. Inventory filters apply to the current 50-record page; totals are database-wide.
+With a real local MongoDB running, from `backend/` run `PYTHONPATH=. "$HOME/venvs/eqip/bin/python" -m pytest -q tests/test_applications.py tests/test_testing.py tests/test_testing_service.py` after installing requirements in that fresh environment. Tests create and remove a uniquely named test database; override `TEST_MONGODB_URI` if needed. From `frontend/` run `npm test` and `npm run build`. Playwright specs are in `frontend/e2e`; they require running frontend and backend services and a real MongoDB. Inventory filters apply to the current 50-record page; totals are database-wide.

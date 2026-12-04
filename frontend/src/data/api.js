@@ -17,7 +17,7 @@ async function request(path, options = {}) {
     error.status = response.status;
     throw error;
   }
-  return response.json();
+  return response.status === 204 ? null : response.json();
 }
 
 export const getApplications = (limit = 50, offset = 0) => request(`/api/v1/applications?limit=${limit}&offset=${offset}`);
@@ -25,3 +25,14 @@ export const getApplication = (id) => request(`/api/v1/applications/${encodeURIC
 export const createApplication = (payload) => request('/api/v1/applications', { method: 'POST', body: JSON.stringify(payload) });
 export const updateApplication = (id, payload) => request(`/api/v1/applications/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 export const getOverview = () => request('/api/v1/overview');
+
+/** Read a bounded testing page, optionally filtered by related identifiers. */
+export function getTesting(kind, filters = {}) {
+  const query = new URLSearchParams({ limit: '100', offset: '0', ...filters });
+  return request(`/api/v1/testing/${kind}?${query}`);
+}
+export const getTestingDetail = (kind, id) => request(`/api/v1/testing/${kind}/${encodeURIComponent(id)}`);
+export const saveSchedule = (payload, id) => request(`/api/v1/testing/schedules${id ? `/${encodeURIComponent(id)}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+export const scheduleAction = (id, action) => request(`/api/v1/testing/schedules/${encodeURIComponent(id)}${action === 'delete' ? '' : `/${action}`}`, { method: action === 'delete' ? 'DELETE' : 'POST' });
+export const saveAsset = (payload, id) => request(`/api/v1/testing/test-assets${id ? `/${encodeURIComponent(id)}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+export const assetAction = (id, action) => request(`/api/v1/testing/test-assets/${encodeURIComponent(id)}/${action}`, { method: 'POST' });

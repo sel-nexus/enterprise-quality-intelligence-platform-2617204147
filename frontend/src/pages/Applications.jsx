@@ -12,7 +12,7 @@ import { MetricCard, Panel } from '../components/Primitives';
 export default function Applications() {
   const { appId } = useParams();
   const { workspace } = useWorkspace();
-  const { data } = useOperations();
+  const { data, loading: linksLoading, error: linksError, refresh: refreshLinks } = useOperations(Boolean(appId), appId || '');
   const [params, setParams] = useSearchParams();
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
@@ -103,16 +103,19 @@ export default function Applications() {
             <div><strong>Environment mapping</strong><p>{app.environment}</p></div>
             <div><strong>Release history</strong><p>{app.release}</p></div>
             <div><strong>Governance compliance</strong><p>{app.governance}</p></div>
-            <div><strong>Test repository coverage</strong><p>{tests.length} linked test cases</p></div>
+            <div><strong>Test repository coverage</strong><p>{linksLoading ? 'Loading…' : linksError ? 'Unavailable' : `${tests.length} linked test cases`}</p></div>
           </div>
         </Panel>
-        <Panel title="Test suites and execution history" className="detail-panel" subtitle="Select a linked record to inspect its sample evidence.">
+        {linksLoading && <p role="status">Loading linked testing records…</p>}
+        {linksError && <p role="alert">Linked testing records unavailable: {linksError} <button onClick={refreshLinks}>Retry</button></p>}
+        {data.truncated && <p className="scope-note">Linked testing records are limited to the first 100 per collection.</p>}
+        {!linksLoading && !linksError && <Panel title="Test suites and execution history" className="detail-panel" subtitle="Select a linked record to inspect its sample evidence.">
           <div className="operations-list">
             {suites.length === 0 && <p>No suites linked yet.</p>}
             {suites.map((suite) => <p key={suite.id}><Link to={`/test-suites/${suite.id}`}>{suite.name}</Link> · {suite.approval}</p>)}
             {executions.map((run) => <p key={run.id}><Link to={`/executions/${run.id}`}>{run.id}</Link> · {run.status} · {run.date}</p>)}
           </div>
-        </Panel>
+        </Panel>}
       </div>
     );
   }

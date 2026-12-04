@@ -6,6 +6,7 @@ from pymongo import AsyncMongoClient
 from app.core.config import Settings
 from app.core.seed import seed_database
 from app.routers.applications import router
+from app.routers.testing import router as testing_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -20,6 +21,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await client.admin.command("ping")
             db = client.get_database(settings.mongodb_db)
             await db["applications"].create_index("name_key", unique=True)
+            await db["test_assets"].create_index([("applicationId", 1), ("name_key", 1)], unique=True)
+            for collection in ("test_assets", "test_suites", "test_executions", "schedules"):
+                await db[collection].create_index("applicationId")
+            await db["test_assets"].create_index("suiteId")
+            await db["test_executions"].create_index("suiteId")
             if settings.seed_on_startup:
                 await seed_database(db)
             app.state.database = db
@@ -30,6 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="EQIP demo API", version="1.0.0", description="Fictional inventory; no authentication or enterprise integrations.", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=settings.origins, allow_methods=["*"], allow_headers=["*"])
     app.include_router(router)
+    app.include_router(testing_router)
 
     @app.get("/api/health", tags=["health"])
     async def health() -> dict[str, str]:

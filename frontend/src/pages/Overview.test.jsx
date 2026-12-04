@@ -83,6 +83,39 @@ describe('overview experience', () => {
   });
 });
 
+describe('testing API screens', () => {
+  it('loads testing records and saves a schedule through HTTP', async () => {
+    const user = userEvent.setup();
+    let schedules = [];
+    const app = { id: 'APP-101', name: 'Claims Hub', segment: 'Insurance' };
+    const suite = { id: 'SUITE-201', name: 'Claims suite', applicationId: app.id };
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (options.method === 'POST') {
+        schedules = [{ id: 'SCH-new', ...JSON.parse(options.body), status: 'Active' }];
+        return { ok: true, status: 201, json: async () => schedules[0] };
+      }
+      const items = url.includes('applications?') ? [app] : url.includes('test-suites?') ? [suite] : url.includes('schedules?') ? schedules : [];
+      return { ok: true, status: 200, json: async () => ({ items, total: items.length }) };
+    }));
+    window.history.replaceState({}, '', '/hth/schedules');
+    render(<App />);
+    await user.type(await screen.findByLabelText('Schedule name'), 'Weekly checks');
+    await user.selectOptions(screen.getByLabelText('Application', { exact: true }), 'APP-101');
+    await user.selectOptions(screen.getByLabelText('Test suite'), 'SUITE-201');
+    await user.click(screen.getByRole('button', { name: 'Create schedule' }));
+    expect(await screen.findByText('Weekly checks')).toBeInTheDocument();
+    expect(fetch.mock.calls.some(([url, options]) => url.endsWith('/testing/schedules') && options.method === 'POST')).toBe(true);
+  });
+
+  it('shows testing API errors rather than local fixtures', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    window.history.replaceState({}, '', '/hth/tests');
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('service unavailable');
+    expect(screen.queryByText('Claims core journey')).not.toBeInTheDocument();
+  });
+});
+
 describe('application inventory API', () => {
   it('renders fetched records and persists create and edit requests', async () => {
     const user = userEvent.setup();

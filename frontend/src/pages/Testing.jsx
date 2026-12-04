@@ -1,10 +1,11 @@
 /** Render linked HTH, test inventory, execution and schedule workspaces. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { canSaveAction } from '../data/store';
 import { addSchedule, changeSchedule, useOperations } from '../data/testing';
+import { saveSchedule, saveAsset, assetAction, getTestingDetail } from '../data/api';
 import { MetricCard, Panel } from '../components/Primitives';
 
 /** Describe a linked application for display. */
@@ -26,38 +27,94 @@ Heading.propTypes = { title: PropTypes.string.isRequired, description: PropTypes
 export default function Testing({ view }) {
   const { suiteId, executionId } = useParams();
   const { workspace } = useWorkspace();
-  const { data, setData, available } = useOperations();
+  const { data, loading, error: loadError, refresh } = useOperations();
   const [params, setParams] = useSearchParams();
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [schedule, setSchedule] = useState({ name: '', applicationId: data.applications[0]?.id || '', suiteId: data.suites[0]?.id || '', environment: 'QA', frequency: 'Weekly', time: '08:00', timezone: 'America/New_York' });
+  const [schedule, setSchedule] = useState({ name: '', applicationId: '', suiteId: '', environment: 'QA', frequency: 'Weekly', time: '08:00', timezone: 'America/New_York' });
+  const [editing, setEditing] = useState(null);
+  const [asset, setAsset] = useState({ name: '', applicationId: '', suiteId: '', type: 'Functional', automation: 'Manual', owner: '', priority: 'Medium', requirement: '' });
+  const [editingAsset, setEditingAsset] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [detail, setDetail] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState('');
+  useEffect(() => {
+    const id = suiteId || executionId;
+    if (!id) return undefined;
+    let active = true;
+    setDetail(null);
+    setDetailError('');
+    setDetailLoading(true);
+    getTestingDetail(suiteId ? 'test-suites' : 'executions', id)
+      .then((record) => { if (active) setDetail(record); })
+      .catch((failure) => { if (active) setDetailError(failure.message); })
+      .finally(() => { if (active) setDetailLoading(false); });
+    return () => { active = false; };
+  }, [suiteId, executionId]);
   const allowed = canSaveAction(workspace.persona);
   const apps = data.applications.filter((app) => workspace.segment === 'All segments' || app.segment === workspace.segment);
   const appIds = new Set(apps.map((app) => app.id));
   const tests = data.tests.filter((item) => appIds.has(item.applicationId));
   const executions = data.executions.filter((item) => appIds.has(item.applicationId));
-  const suite = data.suites.find((item) => item.id === suiteId);
-  const execution = data.executions.find((item) => item.id === executionId);
+  const suite = suiteId && detail?.id === suiteId ? detail : null;
+  const execution = executionId && detail?.id === executionId ? detail : null;
 
   /** Create a schedule without connecting to an execution service. */
-  function submitSchedule(event) {
+  async function submitSchedule(event) {
     event.preventDefault();
+    if (!allowed || saving) return;
+    setSaving(true);
     try {
-      setData(addSchedule(data, schedule, workspace.persona));
+      const payload = { ...schedule, owner: schedule.owner || workspace.persona };
+      if (editing) await saveSchedule(payload, editing); else await addSchedule(payload);
       setSchedule({ ...schedule, name: '' });
+      setEditing(null);
       setError('');
-      setNotice('Schedule saved locally; no real execution is scheduled.');
-    } catch (failure) { setError(failure.message); }
+      setNotice('Schedule saved to MongoDB; no jobs run or notifications are sent.');
+      refresh();
+    } catch (failure) { setError(failure.message); } finally { setSaving(false); }
   }
 
   /** Apply an authorized schedule action. */
-  function updateSchedule(id, action) {
+  async function updateSchedule(id, action) {
+    if (!allowed || saving) return;
+    setSaving(true);
     try {
-      setData(changeSchedule(data, id, action, workspace.persona));
-      setNotice(`Schedule ${action} applied locally.`);
+      await changeSchedule(id, action);
+      setNotice(`Schedule ${action} saved.`);
       setError('');
-    } catch (failure) { setError(failure.message); }
+      refresh();
+    } catch (failure) { setError(failure.message); } finally { setSaving(false); }
   }
+
+  /** Save a draft test asset through the API. */
+  async function submitAsset(event) {
+    event.preventDefault();
+    if (!allowed || saving) return;
+    setSaving(true);
+    try {
+      await saveAsset(asset, editingAsset);
+      setAsset({ name: '', applicationId: '', suiteId: '', type: 'Functional', automation: 'Manual', owner: '', priority: 'Medium', requirement: '' });
+      setEditingAsset(null);
+      setError('');
+      setNotice('Test asset saved as a draft.');
+      refresh();
+    } catch (failure) { setError(failure.message); } finally { setSaving(false); }
+  }
+
+  /** Apply an asset lifecycle action. */
+  async function updateAsset(id, action) {
+    if (!allowed || saving) return;
+    setSaving(true);
+    try { await assetAction(id, action); setError(''); setNotice(`Test asset ${action} saved.`); refresh(); }
+    catch (failure) { setError(failure.message); } finally { setSaving(false); }
+  }
+
+  if (loading) return <div className="content-wrap"><p role="status">Loading testing records…</p></div>;
+  if (loadError) return <div className="content-wrap"><p role="alert">{loadError}</p><button className="button secondary" onClick={refresh}>Retry</button></div>;
+  if ((suiteId || executionId) && detailLoading) return <div className="content-wrap"><p role="status">Loading detail…</p></div>;
+  if ((suiteId || executionId) && detailError) return <div className="content-wrap"><p role="alert">{detailError}</p><Link to="/hth/tests">Return to test inventory</Link></div>;
 
   if (view === 'suite') {
     if (!suite) return <div className="content-wrap"><h1>Suite not found</h1><Link to="/hth/tests">Return to test inventory</Link></div>;
@@ -103,13 +160,13 @@ export default function Testing({ view }) {
   if (view === 'schedules') {
     return (
       <div className="content-wrap">
-        <Heading title="Execution schedules" description="Configure local examples. No jobs run and no notifications are sent." />
-        {!available && <p role="status" className="scope-note">Storage unavailable; changes last only while this page is open.</p>}
+        <Heading title="Execution schedules" description="Stored demo schedules. No jobs run and no notifications are sent." />
+        {data.truncated && <p className="scope-note">Showing the first 100 records per collection.</p>}
         {!allowed && <p className="scope-note">This persona has view-only access to schedules.</p>}
         <p role="status" className="notice">{notice}</p>
         {error && <p role="alert" className="scope-note">{error}</p>}
         <form className="filter-panel" onSubmit={submitSchedule}>
-          <h2>Create a simulated schedule</h2>
+          <h2>{editing ? 'Edit schedule' : 'Create a simulated schedule'}</h2>
           <div className="filter-grid">
             <label>Schedule name<input value={schedule.name} onChange={(event) => setSchedule({ ...schedule, name: event.target.value })} /></label>
             <label>Application<select value={schedule.applicationId} onChange={(event) => { const applicationId = event.target.value; setSchedule({ ...schedule, applicationId, suiteId: data.suites.find((item) => item.applicationId === applicationId)?.id || '' }); }}><option value="">Select application</option>{data.applications.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -119,9 +176,9 @@ export default function Testing({ view }) {
             <label>Start time<input type="time" value={schedule.time} onChange={(event) => setSchedule({ ...schedule, time: event.target.value })} /></label>
             <label>Time zone<input value={schedule.timezone} onChange={(event) => setSchedule({ ...schedule, timezone: event.target.value })} /></label>
           </div>
-          <div className="operations-actions"><button className="button primary" disabled={!allowed}>Create schedule</button></div>
+          <div className="operations-actions"><button className="button primary" disabled={!allowed || saving}>{editing ? 'Save schedule' : 'Create schedule'}</button>{editing && <button type="button" className="button secondary" onClick={() => { setEditing(null); setSchedule({ ...schedule, name: '' }); }}>Cancel edit</button>}</div>
         </form>
-        <Panel title="Schedules" className="detail-panel"><div className="table-scroll"><table><thead><tr><th>Name</th><th>Application / suite</th><th>Frequency</th><th>Status</th><th>Actions</th></tr></thead><tbody>{data.schedules.map((item) => <tr key={item.id}><td>{item.name}<small>{item.id}</small></td><td>{appName(data, item.applicationId)}<small>{data.suites.find((suiteItem) => suiteItem.id === item.suiteId)?.name}</small></td><td>{item.frequency} · {item.time} {item.timezone}</td><td>{item.status}</td><td><div className="operations-actions">{(item.status === 'Active' ? ['pause', 'disable', 'delete'] : ['resume', 'disable', 'delete']).map((action) => <button key={action} disabled={!allowed} className="text-button" onClick={() => updateSchedule(item.id, action)}>{action}</button>)}</div></td></tr>)}</tbody></table></div></Panel>
+        <Panel title="Schedules" className="detail-panel"><div className="table-scroll"><table><thead><tr><th>Name</th><th>Application / suite</th><th>Frequency</th><th>Status</th><th>Actions</th></tr></thead><tbody>{data.schedules.map((item) => <tr key={item.id}><td>{item.name}<small>{item.id}</small></td><td>{appName(data, item.applicationId)}<small>{data.suites.find((suiteItem) => suiteItem.id === item.suiteId)?.name}</small></td><td>{item.frequency} · {item.time} {item.timezone}</td><td>{item.status}</td><td><div className="operations-actions"><button type="button" disabled={!allowed || saving} className="text-button" onClick={() => { setEditing(item.id); setSchedule({ name: item.name, applicationId: item.applicationId, suiteId: item.suiteId, environment: item.environment, frequency: item.frequency, time: item.time, timezone: item.timezone, owner: item.owner }); }}>edit</button>{(item.status === 'Active' ? ['pause', 'disable', 'delete'] : ['resume', 'disable', 'delete']).map((action) => <button key={action} disabled={!allowed || saving} className="text-button" onClick={() => updateSchedule(item.id, action)}>{action}</button>)}</div></td></tr>)}</tbody></table></div></Panel>
       </div>
     );
   }
@@ -132,13 +189,31 @@ export default function Testing({ view }) {
     const visible = tests.filter((item) => `${item.name} ${item.id} ${appName(data, item.applicationId)}`.toLowerCase().includes(search.toLowerCase()) && (disposition === 'All' || item.automation === disposition));
     return (
       <div className="content-wrap">
-        <Heading title="Test cases inventory" description="Search the linked sample repository across applications and suites." />
+        <Heading title="Test cases inventory" description="Search persisted fictional assets across applications and suites." />
+        {data.truncated && <p className="scope-note">Showing the first 100 records per collection.</p>}
+        {!allowed && <p className="scope-note">This mock persona has view-only controls; it is not security.</p>}
+        <p role="status" className="notice">{notice}</p>
+        {error && <p role="alert">{error}</p>}
+        <form className="filter-panel" onSubmit={submitAsset}>
+          <h2>{editingAsset ? 'Edit test asset' : 'Create test asset'}</h2>
+          <div className="filter-grid">
+            <label>Test name<input required value={asset.name} onChange={(event) => setAsset({ ...asset, name: event.target.value })} /></label>
+            <label>Asset application<select required value={asset.applicationId} onChange={(event) => setAsset({ ...asset, applicationId: event.target.value, suiteId: '' })}><option value="">Select application</option>{data.applications.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+            <label>Asset suite<select required value={asset.suiteId} onChange={(event) => setAsset({ ...asset, suiteId: event.target.value })}><option value="">Select suite</option>{data.suites.filter((item) => item.applicationId === asset.applicationId).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+            <label>Test type<input required value={asset.type} onChange={(event) => setAsset({ ...asset, type: event.target.value })} /></label>
+            <label>Automation<select value={asset.automation} onChange={(event) => setAsset({ ...asset, automation: event.target.value })}><option>Manual</option><option>Automated</option><option>Not Required</option><option>Not Feasible</option></select></label>
+            <label>Test owner<input required value={asset.owner} onChange={(event) => setAsset({ ...asset, owner: event.target.value })} /></label>
+            <label>Priority<select value={asset.priority} onChange={(event) => setAsset({ ...asset, priority: event.target.value })}><option>High</option><option>Medium</option><option>Low</option></select></label>
+            <label>Linked story<input required value={asset.requirement} onChange={(event) => setAsset({ ...asset, requirement: event.target.value })} /></label>
+          </div>
+          <div className="operations-actions"><button className="button primary" disabled={!allowed || saving}>{editingAsset ? 'Save test asset' : 'Create test asset'}</button>{editingAsset && <button type="button" className="button secondary" onClick={() => { setEditingAsset(null); setAsset({ name: '', applicationId: '', suiteId: '', type: 'Functional', automation: 'Manual', owner: '', priority: 'Medium', requirement: '' }); }}>Cancel edit</button>}</div>
+        </form>
         <div className="metric-grid">{[['Active test cases', tests.length], ['Automated', tests.filter((item) => item.automation === 'Automated').length], ['Manual', tests.filter((item) => item.automation === 'Manual').length], ['Applications', apps.length]].map(([label, value]) => <MetricCard key={label} metric={{ label, value: String(value) }} />)}</div>
         <section className="filter-panel" aria-label="Test inventory filters"><h2>Filter test cases</h2><div className="filter-grid">
           <label>Search test cases<input value={search} onChange={(event) => { const next = new URLSearchParams(params); if (event.target.value) next.set('search', event.target.value); else next.delete('search'); setParams(next, { replace: true }); }} /></label>
           <label>Disposition<select value={disposition} onChange={(event) => { const next = new URLSearchParams(params); if (event.target.value === 'All') next.delete('disposition'); else next.set('disposition', event.target.value); setParams(next); }}><option>All</option><option>Automated</option><option>Manual</option></select></label>
         </div></section>
-        <Panel title="Test assets" subtitle={`${visible.length} shown`} className="detail-panel"><div className="table-scroll"><table><thead><tr><th>Test case</th><th>Application</th><th>Type</th><th>Disposition</th><th>Owner</th><th>Suite</th><th>Story</th></tr></thead><tbody>{visible.map((item) => <tr key={item.id}><td>{item.name}<small>{item.id}</small></td><td><Link to={`/applications/${item.applicationId}`}>{appName(data, item.applicationId)}</Link></td><td>{item.type}</td><td>{item.automation}</td><td>{item.owner}</td><td><Link to={`/test-suites/${item.suiteId}`}>{data.suites.find((suiteItem) => suiteItem.id === item.suiteId)?.name}</Link></td><td>{item.requirement}</td></tr>)}</tbody></table></div>{visible.length === 0 && <p className="empty-state">No test cases match these filters.</p>}</Panel>
+        <Panel title="Test assets" subtitle={`${visible.length} shown`} className="detail-panel"><div className="table-scroll"><table><thead><tr><th>Test case</th><th>Application</th><th>Type</th><th>Disposition</th><th>Owner</th><th>Suite</th><th>Story</th><th>Status / approval</th><th>Actions</th></tr></thead><tbody>{visible.map((item) => <tr key={item.id}><td>{item.name}<small>{item.id}</small></td><td><Link to={`/applications/${item.applicationId}`}>{appName(data, item.applicationId)}</Link></td><td>{item.type}</td><td>{item.automation}</td><td>{item.owner}</td><td><Link to={`/test-suites/${item.suiteId}`}>{data.suites.find((suiteItem) => suiteItem.id === item.suiteId)?.name}</Link></td><td>{item.requirement}</td><td>{item.status} / {item.approval}</td><td><div className="operations-actions"><button className="text-button" disabled={!allowed || saving || item.status === 'Retired'} onClick={() => { setEditingAsset(item.id); setAsset(Object.fromEntries(['name', 'applicationId', 'suiteId', 'type', 'automation', 'owner', 'priority', 'requirement'].map((key) => [key, item[key]]))); }}>edit</button>{['approve', 'clone', 'retire'].map((action) => <button key={action} className="text-button" disabled={!allowed || saving || (item.status === 'Retired' && action !== 'clone')} onClick={() => updateAsset(item.id, action)}>{action}</button>)}</div></td></tr>)}</tbody></table></div>{visible.length === 0 && <p className="empty-state">No test cases match these filters.</p>}</Panel>
       </div>
     );
   }
