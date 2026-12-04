@@ -1,11 +1,12 @@
 /** Present a populated, explicitly simulated quality overview. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, RefreshCw, Search, Sparkles } from 'lucide-react';
 import { metrics, personas, personaViews, recommendations, segments, segmentExamples } from '../data/fixtures';
 import { canSaveAction, filterSegmentExamples } from '../data/store';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { MetricCard, Panel, Status } from '../components/Primitives';
+import { getOverview } from '../data/api';
 
 const filterFields = [
   ['application', 'Application'], ['release', 'Release'], ['environment', 'Environment'],
@@ -18,6 +19,17 @@ export default function Overview() {
   const [params, setParams] = useSearchParams();
   const { view: routeView } = useParams();
   const [notice, setNotice] = useState('');
+  const [inventory, setInventory] = useState(null);
+  const [inventoryError, setInventoryError] = useState('');
+  const [refresh, setRefresh] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setInventory(null);
+    setInventoryError('');
+    getOverview().then((result) => { if (active) setInventory(result); })
+      .catch((error) => { if (active) setInventoryError(error.message); });
+    return () => { active = false; };
+  }, [refresh]);
   const persona = personas.find((item) => item.id === workspace.persona) || personas[0];
   const view = Object.values(personaViews).find((item) => item.path === routeView) || personaViews[persona.access];
   const filters = Object.fromEntries(filterFields.map(([key]) => [key, params.get(key) || 'All']));
@@ -49,10 +61,14 @@ export default function Overview() {
           <h1>Quality at a glance</h1>
           <p>A connected view of quality, readiness, and risk across the enterprise.</p>
         </div>
-        <button className="button secondary" onClick={() => setNotice('Sample data is current for this demonstration; no live refresh was performed.')}><RefreshCw size={16} aria-hidden="true" /> Refresh data</button>
+        <button className="button secondary" onClick={() => { setNotice('Refreshing the database inventory count; other indicators remain illustrative.'); setRefresh((value) => value + 1); }}><RefreshCw size={16} aria-hidden="true" /> Refresh data</button>
       </div>
       <div className="context-row"><div><span className="context-label">YOUR VIEW</span> <strong>{persona.focus}</strong><span className="role-badge">{persona.access}</span></div><span>Illustrative snapshot · Last 90 days of linked examples</span></div>
       <p className="notice" role="status">{notice}</p>
+      <section aria-label="Database inventory indicator">
+        <div className="section-title"><div><h2>Application inventory</h2><p>Fictional records stored in MongoDB · unfiltered</p></div></div>
+        {inventoryError ? <p role="alert">{inventoryError}</p> : inventory ? <div className="metric-grid"><MetricCard metric={{ label: 'Stored applications', value: String(inventory.total_applications) }} /></div> : <p role="status">Loading inventory count…</p>}
+      </section>
       <section className="filter-panel" aria-label="Executive filters">
         <div><h2>Explore linked examples</h2><p>Filters narrow the segment examples below; enterprise snapshot values are fixed and are not recalculated.</p></div>
         <div className="filter-grid">

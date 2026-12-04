@@ -90,7 +90,7 @@ export const recommendations = [
 
 export const navGroups = [
   { label: 'Application Master', items: ['Applications', 'APIs & Services', 'Environments', 'Technologies & Frameworks', 'Dependencies', 'Ownership & Contacts'] },
-  { label: 'HTH', items: ['HTH Home', 'Analytics', 'Application View', 'Triage', 'Executions Triage', 'My Assignments', 'AI In Testing', 'In-Sprint View', 'Test Cases', 'Bugs/Defects', 'Executions', 'Unit Tests', 'Release Readiness', 'Configurations', 'Favorited Test Suites', 'HTH Docs & Support'] },
+  { label: 'HTH', items: ['HTH Home', 'Analytics', 'Application View', 'Triage', 'Executions Triage', 'My Assignments', 'AI In Testing', 'In-Sprint View', 'Test Cases', 'Bugs/Defects', 'Executions', 'Schedules', 'Unit Tests', 'Release Readiness', 'Configurations', 'Favorited Test Suites', 'HTH Docs & Support'] },
   { label: 'Demand Management', items: ['Demand Home', 'Demand Pipeline', 'Demand Intake', 'Demand Inventory', 'Portfolio Demand', 'Approvals', 'Reports & Analytics'] },
 ];
 export const navOther = ['AI Agent Workforce', 'Enterprise Knowledge Graph', 'Test Data Management', 'Quality Intelligence', 'EQE Log', 'Governance & Compliance', 'Administration', 'Bookmarks', 'My Profile'];

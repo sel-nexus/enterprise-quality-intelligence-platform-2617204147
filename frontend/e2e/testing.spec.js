@@ -1,0 +1,40 @@
+/** Verify the inventory API and locally simulated operational journey. */
+import { test, expect } from '@playwright/test';
+
+test('application inventory, suite, execution and local schedule journey', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Application Master' }).click();
+  await page.getByRole('link', { name: 'Applications', exact: true }).click();
+  await page.getByRole('button', { name: 'Add application' }).click();
+  const name = `Benefits Gateway ${Date.now()}`;
+  await page.getByLabel('Application name').fill(name);
+  await page.getByLabel('Owner', { exact: true }).fill('Dana Fox');
+  await page.getByLabel('Business capability').fill('Benefits');
+  await page.getByRole('button', { name: 'Save application' }).click();
+  await page.reload();
+  await expect(page.getByRole('link', { name })).toBeVisible();
+  await page.getByLabel('Search applications, owners, technologies').fill('Maya');
+  await expect(page.getByRole('link', { name: 'Claims Hub' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Care Connect' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Claims Hub' }).click();
+  await page.getByRole('link', { name: 'Claims regression suite' }).click();
+  await expect(page.getByText('Claims core journey')).toBeVisible();
+  await page.getByRole('link', { name: 'EX-501' }).click();
+  await expect(page.getByText('Sample log reference · no external connection')).toBeVisible();
+  await page.goto('/hth/schedules');
+  await page.getByLabel('Schedule name').fill('Nightly claims check');
+  await page.getByRole('button', { name: 'Create schedule' }).click();
+  await expect(page.getByText('Nightly claims check')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Nightly claims check')).toBeVisible();
+  await page.getByLabel('Demo persona').selectOption('Read Only User');
+  await page.goto('/hth/schedules');
+  await expect(page.getByRole('button', { name: 'Create schedule' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'pause' }).first()).toBeDisabled();
+  await page.goto('/applications');
+  await expect(page.getByRole('button', { name: 'Add application' })).toBeDisabled();
+  expect(errors).toEqual([]);
+});

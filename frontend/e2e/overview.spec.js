@@ -45,13 +45,13 @@ test('linked segment examples filter and drill into sample details', async ({ pa
   expect(errors).toEqual([]);
 });
 
-test('mobile navigation exposes upcoming sections without fake links', async ({ page }) => {
+test('mobile navigation exposes the application inventory', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page.getByRole('button', { name: 'Application Master' }).click();
   await expect(page.getByRole('complementary', { name: 'Workspace navigation' }).getByText('Applications', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Applications', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Applications', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Close navigation' }).click();
   await expect(page.getByRole('heading', { name: 'Quality at a glance' })).toBeVisible();
 });

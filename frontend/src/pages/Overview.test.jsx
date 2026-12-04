@@ -1,13 +1,13 @@
 /** Exercise the overview through accessible user interactions. */
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import App from '../App';
 import { metrics } from '../data/fixtures';
 
-beforeEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/'); });
-afterEach(cleanup);
+beforeEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/'); vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ total_applications: 5, high_criticality: 2, in_production: 4, below_quality_70: 1 }) }))); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('overview experience', () => {
   it('displays every executive indicator and filters linked examples without recalculating metrics', async () => {
@@ -62,17 +62,14 @@ describe('overview experience', () => {
     expect(screen.getByRole('button', { name: 'Remove saved action' })).toBeDisabled();
     expect(screen.queryByText('Maya Patel')).not.toBeInTheDocument();
   });
-  it('keeps future workspaces unavailable and explains mock refresh', async () => {
+  it('shows implemented inventory navigation and refreshes the database indicator', async () => {
     const user = userEvent.setup();
-    window.history.replaceState({}, '', '/applications');
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Workspace unavailable' })).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'Return to overview' }));
+    expect(await screen.findByText('Stored applications')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Application Master' }));
-    expect(screen.getByRole('complementary', { name: 'Workspace navigation' })).toHaveTextContent('Applications · upcoming');
-    expect(screen.queryByRole('link', { name: 'Applications' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Applications' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Refresh data' }));
-    expect(screen.getByText(/no live refresh was performed/)).toBeInTheDocument();
+    expect(screen.getByText(/Refreshing the database inventory count/)).toBeInTheDocument();
   });
   it('renders the requested overview on a deep link and rejects an unknown view', () => {
     window.history.replaceState({}, '', '/overview/release?risk=High');
@@ -83,5 +80,43 @@ describe('overview experience', () => {
     window.history.replaceState({}, '', '/overview/not-a-view');
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Workspace unavailable' })).toBeInTheDocument();
+  });
+});
+
+describe('application inventory API', () => {
+  it('renders fetched records and persists create and edit requests', async () => {
+    const user = userEvent.setup();
+    let record = { id: 'APP-test', name: 'Benefits Gateway', owner: 'Dana Fox', segment: 'Insurance', capability: 'Benefits', technology: 'Java', lifecycle: 'UAT', criticality: 'Medium', score: 0, environment: 'Not mapped', release: 'Not linked', governance: 'Not reviewed', updated: '2025-05-12', description: 'Fictional record' };
+    let exists = false;
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (url.endsWith('/overview')) return { ok: true, json: async () => ({ total_applications: exists ? 1 : 0, high_criticality: 0, in_production: 0, below_quality_70: 0 }) };
+      if (options.method === 'POST') { exists = true; record = { ...record, ...JSON.parse(options.body) }; return { ok: true, json: async () => record }; }
+      if (options.method === 'PATCH') { record = { ...record, ...JSON.parse(options.body) }; return { ok: true, json: async () => record }; }
+      if (url.includes('?')) return { ok: true, json: async () => ({ items: exists ? [record] : [], total: exists ? 1 : 0 }) };
+      return { ok: true, json: async () => record };
+    }));
+    window.history.replaceState({}, '', '/applications');
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: 'Add application' }));
+    await user.type(screen.getByLabelText('Application name'), 'Benefits Gateway');
+    await user.type(screen.getByLabelText('Owner'), 'Dana Fox');
+    await user.type(screen.getByLabelText('Business capability'), 'Benefits');
+    await user.type(screen.getByLabelText('Technology stack'), 'Java');
+    await user.click(screen.getByRole('button', { name: 'Save application' }));
+    await user.click(await screen.findByRole('link', { name: 'Benefits Gateway' }));
+    await user.click(await screen.findByRole('button', { name: 'Edit application' }));
+    await user.clear(screen.getByLabelText('Owner'));
+    await user.type(screen.getByLabelText('Owner'), 'Robin Fox');
+    await user.click(screen.getByRole('button', { name: 'Save application' }));
+    expect(await screen.findByText('Robin Fox')).toBeInTheDocument();
+    expect(fetch.mock.calls.some(([, options]) => options.method === 'PATCH')).toBe(true);
+  });
+
+  it('shows an API failure instead of local inventory records', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    window.history.replaceState({}, '', '/applications');
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Application service unavailable');
+    expect(screen.queryByText('Claims Hub')).not.toBeInTheDocument();
   });
 });

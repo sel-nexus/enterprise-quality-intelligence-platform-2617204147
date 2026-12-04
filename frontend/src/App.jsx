@@ -3,6 +3,8 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { WorkspaceProvider } from './context/WorkspaceContext';
 import { Shell } from './components/Shell';
 import Overview from './pages/Overview';
+import Applications from './pages/Applications';
+import Testing from './pages/Testing';
 import { personaViews } from './data/fixtures';
 import { useParams } from 'react-router-dom';
 
@@ -24,6 +26,15 @@ export default function App() {
           <Routes>
             <Route path="/" element={<OverviewRoute />} />
             <Route path="/overview/:view" element={<OverviewRoute />} />
+            <Route path="/applications" element={<Applications />} />
+            <Route path="/applications/:appId" element={<Applications />} />
+            <Route path="/hth" element={<Testing view="home" />} />
+            <Route path="/hth/in-sprint" element={<Testing view="sprint" />} />
+            <Route path="/hth/tests" element={<Testing view="tests" />} />
+            <Route path="/hth/executions" element={<Testing view="executions" />} />
+            <Route path="/hth/schedules" element={<Testing view="schedules" />} />
+            <Route path="/test-suites/:suiteId" element={<Testing view="suite" />} />
+            <Route path="/executions/:executionId" element={<Testing view="execution" />} />
             <Route path="*" element={<div className="content-wrap"><h1>Workspace unavailable</h1><p>This demo slice only includes the overview.</p><Link to="/">Return to overview</Link></div>} />
           </Routes>
         </Shell>

@@ -164,3 +164,12 @@ footer { display: flex; gap: 8px; padding: 20px 32px; border-top: 1px solid var(
 .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0 20px 20px; font-size: 12px; }
 .detail-grid p { color: var(--muted); margin-top: 4px; }
 @media (max-width: 767px) { .filter-grid, .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.subnav a { color: var(--nav-on-surface); text-decoration: none; display: block; }
+.subnav a:hover, .subnav a[aria-current="page"] { color: var(--nav-on-surface-active); }
+.button.primary { background: var(--forest); border: 1px solid var(--forest); color: var(--on-primary); }
+.button.primary:hover { background: var(--secondary); }
+.filter-grid input { width: 100%; min-width: 0; padding: 8px; background: var(--background-white); border: 1px solid var(--border); border-radius: 4px; font-weight: 400; }
+.operations-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filter-panel > .operations-actions { margin-top: 16px; }
+.operations-list { padding: 0 20px 20px; }
+.operations-list p { padding: 9px 0; border-bottom: 1px solid var(--border); }
