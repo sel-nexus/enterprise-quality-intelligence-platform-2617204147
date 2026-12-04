@@ -6,6 +6,7 @@ import Overview from './pages/Overview';
 import Applications from './pages/Applications';
 import Testing from './pages/Testing';
 import Quality from './pages/Quality';
+import Demand from './pages/Demand';
 import { personaViews } from './data/fixtures';
 import { useParams } from 'react-router-dom';
 
@@ -41,6 +42,9 @@ export default function App() {
             <Route path="/governance" element={<Quality view="governance" />} />
             <Route path="/governance/:procedureId" element={<Quality view="procedure" />} />
             <Route path="/post-deployment" element={<Quality view="outcomes" />} />
+            <Route path="/demand" element={<Demand />} />
+            <Route path="/demand/:view" element={<Demand />} />
+            <Route path="/demand/:view/:section" element={<Demand />} />
             <Route path="*" element={<div className="content-wrap"><h1>Workspace unavailable</h1><p>This demo slice only includes the overview.</p><Link to="/">Return to overview</Link></div>} />
           </Routes>
         </Shell>

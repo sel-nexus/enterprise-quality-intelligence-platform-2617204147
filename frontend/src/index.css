@@ -173,3 +173,6 @@ footer { display: flex; gap: 8px; padding: 20px 32px; border-top: 1px solid var(
 .filter-panel > .operations-actions { margin-top: 16px; }
 .operations-list { padding: 0 20px 20px; }
 .operations-list p { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.demand-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 14px 0; border-block: 1px solid var(--border); }
+.demand-nav a { font-size: 12px; text-decoration: none; }
+.demand-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }

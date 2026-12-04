@@ -1,0 +1,43 @@
+/** Verify demand navigation and persisted responses through live HTTP. */
+import { test, expect } from '@playwright/test';
+
+test('submit, triage and approve a demand through the UI', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Demand Management' }).click();
+  const initial = page.waitForResponse((response) => response.url().includes('/api/v1/demand?'));
+  await page.getByRole('link', { name: 'Demand Home', exact: true }).click();
+  const data = await (await initial).json();
+  expect(data.items.length).toBeGreaterThan(0);
+  await expect(page.getByText(data.items[0].initiative).first()).toBeVisible();
+  await page.getByRole('link', { name: 'New Intake', exact: true }).click();
+  const name = `E2E intake ${Date.now()}`;
+  await page.getByLabel('Initiative name').fill(name);
+  await page.getByLabel('Requestor').fill('Demo tester');
+  await page.getByLabel('Application', { exact: true }).selectOption('APP-101');
+  await page.getByLabel('Requested date').fill('2026-01-01');
+  await page.getByLabel('Target go-live date').fill('2026-03-01');
+  const createdResponse = page.waitForResponse((response) => response.url().endsWith('/api/v1/demand') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Submit intake' }).click();
+  const created = await (await createdResponse).json();
+  expect(created.initiative).toBe(name);
+  await page.getByRole('link', { name: 'View intake queue' }).click();
+  await page.getByLabel('Decision reason').fill('Ready for review');
+  const row = page.getByRole('row').filter({ hasText: name });
+  const triage = page.waitForResponse((response) => response.url().endsWith(`/${created.id}/triage`));
+  await row.getByRole('button', { name: 'Save triage' }).click();
+  expect((await (await triage).json()).status).toBe('In Review');
+  await page.getByRole('link', { name: 'Resource Requests' }).click();
+  await page.getByLabel('Decision reason').fill('Capacity reviewed');
+  await page.getByLabel('Committed FTE').fill('1');
+  const approval = page.waitForResponse((response) => response.url().endsWith(`/${created.id}/approval`));
+  await page.getByRole('row').filter({ hasText: name }).getByRole('button', { name: 'Approve' }).click();
+  expect((await (await approval).json()).approvalStatus).toBe('Approved');
+  await page.reload();
+  await expect(page.getByRole('row').filter({ hasText: name })).toContainText('Approved');
+  await page.getByRole('link', { name: 'Capacity Reports' }).click();
+  await expect(page.getByRole('heading', { name: 'Rolling 12-month demand versus capacity' })).toBeVisible();
+  expect(errors).toEqual([]);
+});

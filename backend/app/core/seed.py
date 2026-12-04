@@ -1,4 +1,5 @@
 """Seed fictional applications that match the linked local examples."""
+from datetime import date, timedelta
 from pymongo.asynchronous.database import AsyncDatabase
 
 EXAMPLES = [
@@ -100,6 +101,41 @@ async def seed_database(db: AsyncDatabase) -> None:
                      'owner': owner, 'lastUpdated': '2025-05-12',
                      'auditHistory': ['2025-05-12: fictional procedure review recorded']}
         await db['governance_procedures'].update_one({'_id': procedure['_id']}, {'$setOnInsert': procedure}, upsert=True)
+        today = date.today()
+        demand = {
+            '_id': f'DEM-{101 + index}', 'initiative': [
+                'Claims automation expansion', 'Care data readiness', 'Enrollment onboarding',
+                'Workforce reporting', 'Identity integration'][index],
+            'requestType': ['Test Automation Request', 'Test Data Request', 'New Application Onboarding', 'Reporting Request', 'Integration Request'][index],
+            'requestor': owner, 'segment': segment, 'portfolio': segment,
+            'applicationId': app_id, 'application': name, 'priority': ['High', 'Medium', 'High', 'Low', 'Medium'][index],
+            'risk': ['High', 'Medium', 'High', 'Low', 'Medium'][index],
+            'requestedDate': (today - timedelta(days=15 + index)).isoformat(),
+            'goLiveDate': (today + timedelta(days=30 + index * 12)).isoformat(),
+            'owner': owner, 'squad': f'{capability} quality', 'estimatedFte': [8, 5, 9, 3, 6][index],
+            'committedFte': [3, 0, 4, 3, 0][index], 'expectedValue': 'Improve delivery quality',
+            'approvalStatus': ['Approved', 'Pending', 'Approved', 'Approved', 'Pending'][index],
+            'status': ['Approved', 'In Review', 'Approved', 'In Progress', 'New'][index],
+            'dependencies': 'Delivery team and environment', 'skills': ['Automation', 'Test data', 'QE', 'Reporting', 'API'][index],
+            'environment': environment, 'testData': 'Masked sample data', 'notes': 'Fictional sample intake',
+            'attachments': 'Sample reference only',
+            'riskReason': ['Capacity shortage', 'Skilled resources', 'Environment readiness', '', 'Multiple dependencies'][index],
+            'createdAt': f'{(today - timedelta(days=15 + index)).isoformat()}T12:00:00+00:00',
+            'history': [{'type': 'Intake', 'actor': owner, 'reason': 'Fictional seed', 'at': f'{today.isoformat()}T12:00:00+00:00'}],
+        }
+        await db['demand'].update_one({'_id': demand['_id']}, {'$setOnInsert': demand}, upsert=True)
+        for step in range(12):
+            absolute_month = today.year * 12 + today.month - 1 + step
+            month = f'{absolute_month // 12:04d}-{absolute_month % 12 + 1:02d}'
+            snapshot = {'_id': f'CAP-{month}-{index}', 'month': month, 'portfolio': segment,
+                        'squad': f'{capability} quality', 'skill': demand['skills'],
+                        'availableFte': [7, 6, 6, 4, 5][index],
+                        'committedFte': demand['committedFte'],
+                        'forecastDemandFte': demand['estimatedFte'] + step % 3,
+                        'confidenceLowFte': max(0, demand['estimatedFte'] + step % 3 - 1),
+                        'confidenceHighFte': demand['estimatedFte'] + step % 3 + 1,
+                        'source': 'Fictional snapshot; Workday and Fieldglass are not connected'}
+            await db['capacity_snapshots'].update_one({'_id': snapshot['_id']}, {'$setOnInsert': snapshot}, upsert=True)
     schedule = {"_id": "SCH-1", "name": "Claims weekly regression", "applicationId": "APP-101", "suiteId": "SUITE-201", "environment": "QA", "frequency": "Weekly", "time": "08:00", "timezone": "America/New_York", "status": "Active", "owner": "Maya Patel"}
     if not await db["seed_deletions"].find_one({"_id": "SCH-1"}):
         await db["schedules"].update_one({"_id": "SCH-1"}, {"$setOnInsert": schedule}, upsert=True)

@@ -154,7 +154,7 @@
       "label": "seed_database()",
       "file_type": "code",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L13",
+      "source_location": "L22",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175,11 +175,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_core_seed_rationale_14",
+      "id": "backend_app_core_seed_rationale_23",
       "label": "Insert each original example only if its identity is absent.",
       "file_type": "rationale",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L14",
+      "source_location": "L23",
       "_origin": "ast"
     },
     {
@@ -195,7 +195,7 @@
       "label": "create_app()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "_callable": true,
       "_origin": "ast"
     },
@@ -212,7 +212,7 @@
       "label": "lifespan()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "_callable": true,
       "_origin": "ast"
     },
@@ -221,7 +221,7 @@
       "label": "health()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L42",
+      "source_location": "L45",
       "_callable": true,
       "_origin": "ast"
     },
@@ -234,11 +234,11 @@
       "_origin": "ast"
     },
     {
-      "id": "backend_app_main_rationale_13",
+      "id": "backend_app_main_rationale_14",
       "label": "Create an API instance with isolated configuration.",
       "file_type": "rationale",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "_origin": "ast"
     },
     {
@@ -399,6 +399,133 @@
       "file_type": "rationale",
       "source_file": "backend/app/repositories/applications.py",
       "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality",
+      "label": "quality.py",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository",
+      "label": "QualityRepository",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L6",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_py_asyncdatabase",
+      "label": "AsyncDatabase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository_get",
+      "label": ".get()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository_review",
+      "label": ".review()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_qualityrepository_waive",
+      "label": ".waive()",
+      "file_type": "code",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_1",
+      "label": "Persist release and governance records in MongoDB.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_7",
+      "label": "Read bounded pages and atomically record release decisions.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_10",
+      "label": "Bind the configured database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_14",
+      "label": "Read a stable page and its total.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_19",
+      "label": "Read a record by its stable identifier.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_23",
+      "label": "Store the current review and append its audit event atomically.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_repositories_quality_rationale_29",
+      "label": "Store a gate waiver and append its audit event atomically.",
+      "file_type": "rationale",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -695,6 +822,164 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_routers_quality",
+      "label": "quality.py",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_service",
+      "label": "service()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_py_asyncdatabase",
+      "label": "AsyncDatabase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_invoke",
+      "label": "invoke()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_py_get",
+      "label": "get",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_listing",
+      "label": "listing()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_py_kind",
+      "label": "Kind",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_py_database",
+      "label": "Database",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_detail",
+      "label": "detail()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_py_post",
+      "label": "post",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_review",
+      "label": "review()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_waiver",
+      "label": "waiver()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_1",
+      "label": "Expose fictional release and governance records through the API.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_17",
+      "label": "Construct a quality service for the current database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_22",
+      "label": "Map missing records to HTTP not found.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_31",
+      "label": "List a bounded page of release or procedure records.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_37",
+      "label": "Read a release or governance procedure.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_43",
+      "label": "Record a demo approval review, not authenticated authorization.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_quality_rationale_49",
+      "label": "Record a demo waiver and its rationale.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_routers_testing",
       "label": "testing.py",
       "file_type": "code",
@@ -746,7 +1031,7 @@
       "_origin": "ast"
     },
     {
-      "id": "kind",
+      "id": "backend_app_routers_testing_py_kind",
       "label": "Kind",
       "file_type": "code",
       "source_file": "",
@@ -1117,6 +1402,66 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_schemas_quality",
+      "label": "quality.py",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_decisioninput",
+      "label": "DecisionInput",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L6",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_py_basemodel",
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_waiverinput",
+      "label": "WaiverInput",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_rationale_1",
+      "label": "Validate demonstration release review and waiver requests.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_rationale_7",
+      "label": "Capture a named mock reviewer and a reason for a decision.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_quality_rationale_15",
+      "label": "Capture a reason and mock reviewer for a gate waiver.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_schemas_testing",
       "label": "testing.py",
       "file_type": "code",
@@ -1380,6 +1725,168 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_services_quality",
+      "label": "quality.py",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityerror",
+      "label": "QualityError",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L7",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_py_exception",
+      "label": "Exception",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice",
+      "label": "QualityService",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L11",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_public",
+      "label": ".public()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_get",
+      "label": ".get()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_review",
+      "label": ".review()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_qualityservice_waive",
+      "label": ".waive()",
+      "file_type": "code",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_1",
+      "label": "Coordinate illustrative release reviews and evidence.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_8",
+      "label": "Describe an expected missing release or gate.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_12",
+      "label": "Expose stored sample records without calculating policy scores.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_15",
+      "label": "Bind a repository to the service.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_20",
+      "label": "Convert the stored identifier to its public form.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_24",
+      "label": "Return a page of stored records.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_29",
+      "label": "Return a record or signal that it is missing.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_36",
+      "label": "Persist a human-entered review without changing the sample recommendation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L36",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_quality_rationale_44",
+      "label": "Persist a waiver and its reason with the gate in one write.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L44",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_services_testing",
       "label": "testing.py",
       "file_type": "code",
@@ -1398,7 +1905,7 @@
       "_origin": "ast"
     },
     {
-      "id": "exception",
+      "id": "backend_app_services_testing_py_exception",
       "label": "Exception",
       "file_type": "code",
       "source_file": "",
@@ -1835,6 +2342,258 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_quality",
+      "label": "test_quality.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_api",
+      "label": "api()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L14",
+      "_py_fixture": "?",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_py_asyncio",
+      "label": "asyncio",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_bounded_lists_and_linked_details",
+      "label": "test_bounded_lists_and_linked_details()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L31",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "label": "test_validation_decisions_and_restart_persistence()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L52",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "label": "test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "label": "test_invalid_pagination_returns_422()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L91",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "label": "test_missing_detail_returns_404()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L100",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "label": "test_missing_write_target_returns_404_without_mutation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L113",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "label": "test_invalid_decision_payload_returns_422_without_mutation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L131",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "label": "test_individual_write_survives_app_restart_with_audit()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L144",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_rationale_1",
+      "label": "Exercise release and governance APIs against isolated real MongoDB.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_rationale_15",
+      "label": "Start and remove a unique seeded test database.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service",
+      "label": "test_quality_service.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_py_asyncio",
+      "label": "asyncio",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "label": "test_service_records_decisions_and_missing_records()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_quality_service",
+      "label": "quality_service()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L42",
+      "_py_fixture": "?",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_public_converts_identifier_without_mutating_record",
+      "label": "test_public_converts_identifier_without_mutating_record()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_list_returns_stable_pages_and_empty_page",
+      "label": "test_list_returns_stable_pages_and_empty_page()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L62",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_py_parametrize",
+      "label": "parametrize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "label": "test_get_returns_public_record_and_rejects_missing()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "label": "test_review_transitions_and_persists_audit_without_changing_recommendation()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L86",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "label": "test_review_missing_release_does_not_write()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L107",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "label": "test_waiver_changes_only_target_gate_and_persists_audit()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L117",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "label": "test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L140",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_quality_service_rationale_1",
+      "label": "Verify quality service behavior against a real isolated Mongo database.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_tests_test_testing",
       "label": "test_testing.py",
       "file_type": "code",
@@ -2073,6 +2832,14 @@
       "source_location": "L1",
       "_origin": "ast",
       "community": 0
+    },
+    {
+      "id": "frontend_e2e_quality_spec",
+      "label": "quality.spec.js",
+      "file_type": "code",
+      "source_file": "frontend/e2e/quality.spec.js",
+      "source_location": "L1",
+      "_origin": "ast"
     },
     {
       "id": "frontend_e2e_testing_spec",
@@ -2528,7 +3295,7 @@
       "label": "OverviewRoute()",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -2538,7 +3305,7 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -2604,7 +3371,7 @@
       "label": "Shell()",
       "file_type": "code",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -2778,6 +3545,42 @@
       "file_type": "code",
       "source_file": "frontend/src/data/api.js",
       "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_getquality",
+      "label": "getQuality()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L41",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_getqualitydetail",
+      "label": "getQualityDetail()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_reviewrelease",
+      "label": "reviewRelease()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_api_waivegate",
+      "label": "waiveGate()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L44",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3141,6 +3944,41 @@
       "community": 0
     },
     {
+      "id": "frontend_src_pages_quality",
+      "label": "Quality.jsx",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_quality_fields",
+      "label": "Fields()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_quality_quality",
+      "label": "Quality()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L17",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_pages_quality_quality_submit",
+      "label": "submit()",
+      "file_type": "code",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_pages_testing",
       "label": "Testing.jsx",
       "file_type": "code",
@@ -3416,7 +4254,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L13",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3427,7 +4265,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L13",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3442,12 +4280,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_core_seed_rationale_14",
+      "source": "backend_app_core_seed_rationale_23",
       "target": "backend_app_core_seed_seed_database",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L14",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3508,11 +4346,22 @@
     },
     {
       "source": "backend_app_main",
+      "target": "backend_app_routers_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_main",
       "target": "backend_app_main_create_app",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3523,7 +4372,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3534,7 +4383,7 @@
       "context": "return_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3544,7 +4393,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3554,7 +4403,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3566,7 +4415,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/app/main.py",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3581,12 +4430,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_main_rationale_13",
+      "source": "backend_app_main_rationale_14",
       "target": "backend_app_main_create_app",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3803,6 +4652,147 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/repositories/applications.py",
       "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_repositories_quality_qualityrepository_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository_init",
+      "target": "backend_app_repositories_quality_py_asyncdatabase",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_repositories_quality_qualityrepository_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_repositories_quality_qualityrepository_get",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_repositories_quality_qualityrepository_review",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_qualityrepository",
+      "target": "backend_app_repositories_quality_qualityrepository_waive",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_1",
+      "target": "backend_app_repositories_quality",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_7",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_10",
+      "target": "backend_app_repositories_quality_qualityrepository_init",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_14",
+      "target": "backend_app_repositories_quality_qualityrepository_list",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_19",
+      "target": "backend_app_repositories_quality_qualityrepository_get",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_23",
+      "target": "backend_app_repositories_quality_qualityrepository_review",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_repositories_quality_rationale_29",
+      "target": "backend_app_repositories_quality_qualityrepository_waive",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/repositories/quality.py",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4298,6 +5288,422 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_quality",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_core_database",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_repositories_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_schemas_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_services_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_service",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_routers_quality_py_asyncdatabase",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_invoke",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_listing",
+      "target": "backend_app_routers_quality_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_listing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_listing",
+      "target": "backend_app_routers_quality_py_kind",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_listing",
+      "target": "backend_app_routers_quality_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_detail",
+      "target": "backend_app_routers_quality_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_detail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_detail",
+      "target": "backend_app_routers_quality_py_kind",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_detail",
+      "target": "backend_app_routers_quality_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_routers_quality_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_review",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_routers_quality_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_routers_quality_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_routers_quality_waiver",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_routers_quality_py_database",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_listing",
+      "target": "backend_app_routers_quality_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_detail",
+      "target": "backend_app_routers_quality_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_detail",
+      "target": "backend_app_routers_quality_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_routers_quality_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_routers_quality_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_routers_quality_invoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_routers_quality_service",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_1",
+      "target": "backend_app_routers_quality",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_17",
+      "target": "backend_app_routers_quality_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_22",
+      "target": "backend_app_routers_quality_invoke",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_31",
+      "target": "backend_app_routers_quality_listing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_37",
+      "target": "backend_app_routers_quality_detail",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_43",
+      "target": "backend_app_routers_quality_review",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_rationale_49",
+      "target": "backend_app_routers_quality_waiver",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_routers_testing",
       "target": "fastapi",
       "relation": "imports_from",
@@ -4417,7 +5823,7 @@
     },
     {
       "source": "backend_app_routers_testing_listing",
-      "target": "kind",
+      "target": "backend_app_routers_testing_py_kind",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4460,7 +5866,7 @@
     },
     {
       "source": "backend_app_routers_testing_detail",
-      "target": "kind",
+      "target": "backend_app_routers_testing_py_kind",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5268,6 +6674,76 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_schemas_quality",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality_decisioninput",
+      "target": "backend_app_schemas_quality_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality_waiverinput",
+      "target": "backend_app_schemas_quality_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality_rationale_1",
+      "target": "backend_app_schemas_quality",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality_rationale_7",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_quality_rationale_15",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/quality.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_schemas_testing",
       "target": "backend_app_schemas_testing_fields",
       "relation": "contains",
@@ -5713,6 +7189,318 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_repositories_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_schemas_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityerror",
+      "target": "backend_app_services_quality_py_exception",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_init",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_get",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_review",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_review",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_services_quality_qualityservice_waive",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_waive",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_list",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_get",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_get",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_review",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_review",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_waive",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice_waive",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_1",
+      "target": "backend_app_services_quality",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_8",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_12",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_15",
+      "target": "backend_app_services_quality_qualityservice_init",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_20",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_24",
+      "target": "backend_app_services_quality_qualityservice_list",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_29",
+      "target": "backend_app_services_quality_qualityservice_get",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_36",
+      "target": "backend_app_services_quality_qualityservice_review",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_rationale_44",
+      "target": "backend_app_services_quality_qualityservice_waive",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_services_testing",
       "target": "backend_app_repositories_testing",
       "relation": "imports_from",
@@ -5746,7 +7534,7 @@
     },
     {
       "source": "backend_app_services_testing_testingerror",
-      "target": "exception",
+      "target": "backend_app_services_testing_py_exception",
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/services/testing.py",
@@ -6615,6 +8403,568 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_quality",
+      "target": "backend_app_core_config",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_app_core_seed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_app_main",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_api",
+      "target": "backend_tests_test_quality_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_api",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_bounded_lists_and_linked_details",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_bounded_lists_and_linked_details",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_pagination_returns_ordered_nonoverlapping_pages_and_empty_tail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_invalid_pagination_returns_422",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_missing_detail_returns_404",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_missing_write_target_returns_404_without_mutation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L121",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_invalid_decision_payload_returns_422_without_mutation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "target": "backend_tests_test_quality_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "target": "backend_tests_test_quality_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_rationale_1",
+      "target": "backend_tests_test_quality",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_rationale_15",
+      "target": "backend_tests_test_quality_api",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_core_seed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_repositories_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_schemas_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_services_quality",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_quality_service",
+      "target": "backend_tests_test_quality_service_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_quality_service",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_public_converts_identifier_without_mutating_record",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_list_returns_stable_pages_and_empty_page",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_list_returns_stable_pages_and_empty_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "target": "backend_tests_test_quality_service_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "target": "backend_tests_test_quality_service_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L136",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "target": "backend_tests_test_quality_service_py_parametrize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_rationale_1",
+      "target": "backend_tests_test_quality_service",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_testing",
       "target": "backend_app_core_config",
       "relation": "imports_from",
@@ -7051,6 +9401,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/e2e/overview.spec.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_quality_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/quality.spec.js",
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
@@ -7634,7 +9995,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_data_fixtures",
+      "target": "frontend_src_pages_quality",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7645,18 +10006,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_data_fixtures_personaviews",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/App.jsx",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_app",
-      "target": "ref_react_router_dom",
+      "target": "frontend_src_data_fixtures",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7667,11 +10017,33 @@
     },
     {
       "source": "frontend_src_app",
+      "target": "frontend_src_data_fixtures_personaviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
       "target": "frontend_src_app_overviewroute",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7681,7 +10053,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7692,7 +10064,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7896,7 +10268,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8159,6 +10531,46 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_getquality",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_getqualitydetail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_reviewrelease",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api",
+      "target": "frontend_src_data_api_waivegate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_data_api_getapplications",
       "target": "frontend_src_data_api_request",
       "relation": "calls",
@@ -8276,6 +10688,50 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/api.js",
       "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_getquality",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_getqualitydetail",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_reviewrelease",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_api_waivegate",
+      "target": "frontend_src_data_api_request",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/api.js",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9627,6 +12083,212 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_pages_quality",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "ref_prop_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_components_primitives",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_components_primitives_panel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_context_workspacecontext",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_context_workspacecontext_useworkspace",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_store_cansaveaction",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_api_getquality",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_api_getqualitydetail",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_api_reviewrelease",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_data_api_waivegate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_pages_quality_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality",
+      "target": "frontend_src_pages_quality_quality",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_pages_quality_quality_submit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_pages_quality_fields",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_pages_quality_quality_submit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_pages_testing",
       "target": "ref_react",
       "relation": "imports_from",
@@ -10035,6 +12697,17 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app",
+      "target": "frontend_src_pages_quality_quality",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_main",
       "target": "frontend_src_app_app",
       "relation": "imports",
@@ -10167,6 +12840,72 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_core_database_get_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_routers_testing",
       "target": "backend_app_core_database_get_database",
       "relation": "imports",
@@ -10262,6 +13001,39 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/services/applications.py",
       "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10365,6 +13137,94 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_quality",
+      "target": "backend_app_core_config_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality",
+      "target": "backend_app_main_create_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_core_seed_seed_database",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_testing",
       "target": "backend_app_core_config_settings",
       "relation": "imports",
@@ -10459,7 +13319,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10470,7 +13330,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/components/Shell.jsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10706,6 +13566,72 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_context_workspacecontext_useworkspace",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_data_store_cansaveaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_data_api_getqualitydetail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_data_api_getquality",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_data_api_reviewrelease",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_data_api_waivegate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_pages_testing_testing",
       "target": "frontend_src_context_workspacecontext_useworkspace",
       "relation": "calls",
@@ -10811,7 +13737,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10822,7 +13748,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L30",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10877,7 +13825,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/main.py",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -11003,6 +13951,61 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L18",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_review",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L42",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_waiver",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L48",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_invoke",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L25",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_quality_service",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/quality.py",
+      "source_location": "L16",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_routers_testing_service",
       "target": "backend_app_repositories_testing_testingrepository",
       "relation": "uses",
@@ -11109,6 +14112,39 @@
       "confidence_score": 0.95,
       "source_file": "backend/app/services/applications.py",
       "source_location": "L37",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L14",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L35",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_quality_qualityservice",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/quality.py",
+      "source_location": "L43",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -11300,6 +14336,182 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_quality_api",
+      "target": "backend_app_core_config_settings",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L18",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L22",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_quality_service",
+      "target": "backend_app_repositories_quality_qualityrepository",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L48",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L25",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_review_transitions_and_persists_audit_without_changing_recommendation",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L90",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "target": "backend_app_schemas_quality_decisioninput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L111",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L27",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_changes_only_target_gate_and_persists_audit",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L121",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "target": "backend_app_schemas_quality_waiverinput",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L144",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L30",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_get_returns_public_record_and_rejects_missing",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L81",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_review_missing_release_does_not_write",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L110",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_waiver_missing_release_or_invalid_gate_leaves_state_unchanged",
+      "target": "backend_app_services_quality_qualityerror",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L143",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L22",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_quality_service",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L48",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_public_converts_identifier_without_mutating_record",
+      "target": "backend_app_services_quality_qualityservice",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L57",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_testing_api",
       "target": "backend_app_core_config_settings",
       "relation": "uses",
@@ -11395,7 +14607,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/main.py",
-      "source_location": "L30",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11432,6 +14644,66 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_applications.py",
       "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_api",
+      "target": "backend_app_main_create_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_validation_decisions_and_restart_persistence",
+      "target": "backend_app_main_create_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_test_individual_write_survives_app_restart_with_audit",
+      "target": "backend_app_main_create_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality.py",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_core_seed_seed_database",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_quality_service",
+      "target": "backend_app_core_seed_seed_database",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11479,7 +14751,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11491,7 +14763,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11503,7 +14775,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11515,7 +14787,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11527,7 +14799,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.jsx",
-      "source_location": "L31",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_app",
+      "target": "frontend_src_pages_quality_quality",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.jsx",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11640,6 +14924,42 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_pages_quality_quality",
+      "target": "frontend_src_components_primitives_panel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality_submit",
+      "target": "frontend_src_data_api_reviewrelease",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_pages_quality_quality_submit",
+      "target": "frontend_src_data_api_waivegate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/pages/Quality.jsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_pages_testing_testing",
       "target": "frontend_src_components_primitives_panel",
       "relation": "calls",
@@ -11720,6 +15040,66 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/pages/Testing.jsx",
       "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityservice_review",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityservice_waive",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_service_records_decisions_and_missing_records",
+      "target": "backend_app_services_quality_qualityservice_get",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_quality_service_test_public_converts_identifier_without_mutating_record",
+      "target": "backend_app_services_quality_qualityservice_public",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_quality_service.py",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11817,8 +15197,8 @@
       "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_applications_applicationservice_init",
-      "_tgt": "backend_app_repositories_applications_applicationrepository"
+      "_src": "backend_app_repositories_applications_applicationrepository",
+      "_tgt": "backend_app_services_applications_applicationservice_init"
     },
     {
       "source": "backend_app_repositories_applications_py_any",
@@ -11860,6 +15240,123 @@
       "_tgt": "backend_app_repositories_applications_py_any"
     },
     {
+      "source": "backend_app_repositories_testing_testingrepository",
+      "target": "backend_app_services_testing_testingservice_init",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/testing.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_testing_testingservice_init",
+      "_tgt": "backend_app_repositories_testing_testingrepository"
+    },
+    {
+      "source": "backend_app_routers_applications_py_get",
+      "target": "backend_app_routers_applications_get_application",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_get_application",
+      "_tgt": "backend_app_routers_applications_py_get"
+    },
+    {
+      "source": "backend_app_routers_applications_py_get",
+      "target": "backend_app_routers_applications_list_applications",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_list_applications",
+      "_tgt": "backend_app_routers_applications_py_get"
+    },
+    {
+      "source": "backend_app_routers_applications_py_get",
+      "target": "backend_app_routers_applications_overview",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_overview",
+      "_tgt": "backend_app_routers_applications_py_get"
+    },
+    {
+      "source": "backend_app_routers_applications_py_database",
+      "target": "backend_app_routers_applications_create_application",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_create_application",
+      "_tgt": "backend_app_routers_applications_py_database"
+    },
+    {
+      "source": "backend_app_routers_applications_py_database",
+      "target": "backend_app_routers_applications_get_application",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_get_application",
+      "_tgt": "backend_app_routers_applications_py_database"
+    },
+    {
+      "source": "backend_app_routers_applications_py_database",
+      "target": "backend_app_routers_applications_overview",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_overview",
+      "_tgt": "backend_app_routers_applications_py_database"
+    },
+    {
+      "source": "backend_app_routers_applications_py_database",
+      "target": "backend_app_routers_applications_patch_application",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_patch_application",
+      "_tgt": "backend_app_routers_applications_py_database"
+    },
+    {
+      "source": "backend_app_routers_applications_py_post",
+      "target": "backend_app_routers_applications_create_application",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/applications.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_applications_create_application",
+      "_tgt": "backend_app_routers_applications_py_post"
+    },
+    {
       "source": "patch",
       "target": "backend_app_routers_applications_patch_application",
       "relation": "references",
@@ -11873,6 +15370,227 @@
       "_tgt": "patch"
     },
     {
+      "source": "backend_app_routers_testing_py_get",
+      "target": "backend_app_routers_testing_detail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_detail",
+      "_tgt": "backend_app_routers_testing_py_get"
+    },
+    {
+      "source": "backend_app_routers_testing_py_get",
+      "target": "backend_app_routers_testing_listing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_listing",
+      "_tgt": "backend_app_routers_testing_py_get"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_asset_action",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_asset_action",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_create_asset",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_create_asset",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_create_schedule",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_create_schedule",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_delete_schedule",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_delete_schedule",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_detail",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_detail",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_edit_asset",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_edit_asset",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_edit_schedule",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_edit_schedule",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_database",
+      "target": "backend_app_routers_testing_schedule_action",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_schedule_action",
+      "_tgt": "backend_app_routers_testing_py_database"
+    },
+    {
+      "source": "backend_app_routers_testing_py_post",
+      "target": "backend_app_routers_testing_asset_action",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_asset_action",
+      "_tgt": "backend_app_routers_testing_py_post"
+    },
+    {
+      "source": "backend_app_routers_testing_py_post",
+      "target": "backend_app_routers_testing_create_asset",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_create_asset",
+      "_tgt": "backend_app_routers_testing_py_post"
+    },
+    {
+      "source": "backend_app_routers_testing_py_post",
+      "target": "backend_app_routers_testing_create_schedule",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_create_schedule",
+      "_tgt": "backend_app_routers_testing_py_post"
+    },
+    {
+      "source": "backend_app_routers_testing_py_post",
+      "target": "backend_app_routers_testing_schedule_action",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_schedule_action",
+      "_tgt": "backend_app_routers_testing_py_post"
+    },
+    {
+      "source": "put",
+      "target": "backend_app_routers_testing_edit_asset",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_edit_asset",
+      "_tgt": "put"
+    },
+    {
+      "source": "put",
+      "target": "backend_app_routers_testing_edit_schedule",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_edit_schedule",
+      "_tgt": "put"
+    },
+    {
+      "source": "delete",
+      "target": "backend_app_routers_testing_delete_schedule",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/testing.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_testing_delete_schedule",
+      "_tgt": "delete"
+    },
+    {
       "source": "backend_app_schemas_applications_applicationcreate",
       "target": "backend_app_services_applications_applicationservice_create",
       "relation": "references",
@@ -11882,8 +15600,8 @@
       "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_applications_applicationservice_create",
-      "_tgt": "backend_app_schemas_applications_applicationcreate"
+      "_src": "backend_app_schemas_applications_applicationcreate",
+      "_tgt": "backend_app_services_applications_applicationservice_create"
     },
     {
       "source": "backend_app_schemas_applications_applicationpatch",
@@ -11895,8 +15613,8 @@
       "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "backend_app_services_applications_applicationservice_update",
-      "_tgt": "backend_app_schemas_applications_applicationpatch"
+      "_src": "backend_app_schemas_applications_applicationpatch",
+      "_tgt": "backend_app_services_applications_applicationservice_update"
     },
     {
       "source": "model_validator",
@@ -11910,6 +15628,45 @@
       "_origin": "ast",
       "_src": "backend_app_schemas_applications_applicationpatch_require_changes",
       "_tgt": "model_validator"
+    },
+    {
+      "source": "backend_app_schemas_testing_scheduleinput",
+      "target": "backend_app_services_testing_testingservice_save_schedule",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/testing.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_testing_testingservice_save_schedule",
+      "_tgt": "backend_app_schemas_testing_scheduleinput"
+    },
+    {
+      "source": "field_validator",
+      "target": "backend_app_schemas_testing_scheduleinput_valid_timezone",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/testing.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_schemas_testing_scheduleinput_valid_timezone",
+      "_tgt": "field_validator"
+    },
+    {
+      "source": "backend_app_schemas_testing_assetinput",
+      "target": "backend_app_services_testing_testingservice_save_asset",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/testing.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_testing_testingservice_save_asset",
+      "_tgt": "backend_app_schemas_testing_assetinput"
     },
     {
       "source": "backend_app_services_applications_py_any",
@@ -11973,8 +15730,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_repository",
-      "_tgt": "backend_tests_test_application_service_py_fixture"
+      "_src": "backend_tests_test_application_service_py_fixture",
+      "_tgt": "backend_tests_test_application_service_repository"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -11986,8 +15743,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_create_sends_normalized_document_and_returns_public_record",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_create_sends_normalized_document_and_returns_public_record"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -11999,8 +15756,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_get_found_converts_id_and_hides_internal_key",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_get_found_converts_id_and_hides_internal_key"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -12012,8 +15769,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_get_missing_returns_none",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_get_missing_returns_none"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -12025,8 +15782,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_list_presents_records_and_preserves_pagination",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_list_presents_records_and_preserves_pagination"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -12038,8 +15795,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_update_missing_returns_none",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_update_missing_returns_none"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -12051,8 +15808,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_update_with_name_normalizes_key_and_returns_updated_state",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_update_with_name_normalizes_key_and_returns_updated_state"
     },
     {
       "source": "backend_tests_test_application_service_py_asyncio",
@@ -12064,8 +15821,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_application_service_test_update_without_name_preserves_name_and_key",
-      "_tgt": "backend_tests_test_application_service_py_asyncio"
+      "_src": "backend_tests_test_application_service_py_asyncio",
+      "_tgt": "backend_tests_test_application_service_test_update_without_name_preserves_name_and_key"
     },
     {
       "source": "backend_tests_test_applications_py_asyncio",
@@ -12077,8 +15834,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_applications_test_invalid_input_rejected_without_mutating_inventory",
-      "_tgt": "backend_tests_test_applications_py_asyncio"
+      "_src": "backend_tests_test_applications_py_asyncio",
+      "_tgt": "backend_tests_test_applications_test_invalid_input_rejected_without_mutating_inventory"
     },
     {
       "source": "backend_tests_test_applications_py_asyncio",
@@ -12090,8 +15847,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_applications_test_inventory_api_and_persistence_across_lifespans",
-      "_tgt": "backend_tests_test_applications_py_asyncio"
+      "_src": "backend_tests_test_applications_py_asyncio",
+      "_tgt": "backend_tests_test_applications_test_inventory_api_and_persistence_across_lifespans"
     },
     {
       "source": "backend_tests_test_applications_py_asyncio",
@@ -12103,8 +15860,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_applications_test_missing_application_get_and_patch_return_404",
-      "_tgt": "backend_tests_test_applications_py_asyncio"
+      "_src": "backend_tests_test_applications_py_asyncio",
+      "_tgt": "backend_tests_test_applications_test_missing_application_get_and_patch_return_404"
     },
     {
       "source": "backend_tests_test_applications_py_asyncio",
@@ -12116,8 +15873,8 @@
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast",
-      "_src": "backend_tests_test_applications_test_unique_names_and_stable_pagination_in_mongodb",
-      "_tgt": "backend_tests_test_applications_py_asyncio"
+      "_src": "backend_tests_test_applications_py_asyncio",
+      "_tgt": "backend_tests_test_applications_test_unique_names_and_stable_pagination_in_mongodb"
     },
     {
       "source": "backend_tests_test_applications_py_fixture",
@@ -12131,13 +15888,130 @@
       "_origin": "ast",
       "_src": "backend_tests_test_applications_isolated_api",
       "_tgt": "backend_tests_test_applications_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_testing_py_fixture",
+      "target": "backend_tests_test_testing_api",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_api",
+      "_tgt": "backend_tests_test_testing_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_testing_py_asyncio",
+      "target": "backend_tests_test_testing_test_asset_lifecycle_and_conflicts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_test_asset_lifecycle_and_conflicts",
+      "_tgt": "backend_tests_test_testing_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_py_asyncio",
+      "target": "backend_tests_test_testing_test_lists_detail_filters_and_validation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_test_lists_detail_filters_and_validation",
+      "_tgt": "backend_tests_test_testing_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_py_asyncio",
+      "target": "backend_tests_test_testing_test_persistence_and_idempotent_seed_across_lifespans",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_test_persistence_and_idempotent_seed_across_lifespans",
+      "_tgt": "backend_tests_test_testing_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_py_asyncio",
+      "target": "backend_tests_test_testing_test_schedule_lifecycle_and_invalid_writes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_test_schedule_lifecycle_and_invalid_writes",
+      "_tgt": "backend_tests_test_testing_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_service_py_fixture",
+      "target": "backend_tests_test_testing_service_svc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing_service.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_service_svc",
+      "_tgt": "backend_tests_test_testing_service_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_testing_service_py_asyncio",
+      "target": "backend_tests_test_testing_service_test_asset_operations_and_conflicts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing_service.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_service_test_asset_operations_and_conflicts",
+      "_tgt": "backend_tests_test_testing_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_service_py_asyncio",
+      "target": "backend_tests_test_testing_service_test_relationships_and_read_errors",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing_service.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_service_test_relationships_and_read_errors",
+      "_tgt": "backend_tests_test_testing_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_testing_service_py_asyncio",
+      "target": "backend_tests_test_testing_service_test_schedule_operations_and_missing_cases",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_testing_service.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_testing_service_test_schedule_operations_and_missing_cases",
+      "_tgt": "backend_tests_test_testing_service_py_asyncio"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-04T18:12:30.414268+00:00",
+    "built_at": "2026-12-04T18:18:18.761821+00:00",
     "version": "graph_update-v1",
     "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T65digiai0000002104122617204147/developer",
     "force": true,
-    "files_scanned": 46
+    "files_scanned": 54
   }
 }

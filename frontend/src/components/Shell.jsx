@@ -11,6 +11,9 @@ const operationalLinks = {
   Applications: '/applications', 'HTH Home': '/hth', 'In-Sprint View': '/hth/in-sprint',
   'Test Cases': '/hth/tests', Executions: '/hth/executions', Schedules: '/hth/schedules', 'Release Readiness': '/hth/releases',
   'Governance & Compliance': '/governance', 'Quality Intelligence': '/post-deployment',
+  'Demand Home': '/demand', 'Demand Pipeline': '/demand/pipeline', 'Demand Intake': '/demand/intake',
+  'Demand Inventory': '/demand/inventory', 'Portfolio Demand': '/demand/portfolio',
+  Approvals: '/demand/approvals', 'Reports & Analytics': '/demand/reports',
 };
 
 /** Present navigation without implying future workspaces already exist. */
@@ -44,7 +47,7 @@ export function Shell({ children }) {
           </Link>
           <div className="nav-caption">PLATFORM</div>
           {navGroups.map((group) => {
-            const activeGroup = group.label === 'Application Master' ? location.pathname.startsWith('/applications') : group.label === 'HTH' && (/^\/(hth|executions|test-suites)(\/|$)/.test(location.pathname));
+            const activeGroup = group.label === 'Application Master' ? location.pathname.startsWith('/applications') : group.label === 'Demand Management' ? location.pathname.startsWith('/demand') : group.label === 'HTH' && (/^\/(hth|executions|test-suites)(\/|$)/.test(location.pathname));
             const expanded = open[group.label] ?? activeGroup;
             return <div key={group.label}>
               <button className={`nav-item nav-group ${activeGroup ? 'active' : ''}`} aria-expanded={Boolean(expanded)} onClick={() => { if (workspace.collapsed) update({ collapsed: false }); setOpen((value) => ({ ...value, [group.label]: !expanded })); }}>
@@ -62,7 +65,7 @@ export function Shell({ children }) {
       <div className="app-main">
         <header className="topbar">
           <button className="icon-button mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={20} aria-hidden="true" /></button>
-          <div className="topbar-title"><strong>{location.pathname.startsWith('/applications') ? 'Application Master' : /^\/(hth|executions|test-suites)(\/|$)/.test(location.pathname) ? 'Humana Test Harness' : 'Enterprise overview'}</strong><span>Quality intelligence workspace</span></div>
+          <div className="topbar-title"><strong>{location.pathname.startsWith('/demand') ? 'Demand Management' : location.pathname.startsWith('/applications') ? 'Application Master' : /^\/(hth|executions|test-suites)(\/|$)/.test(location.pathname) ? 'Humana Test Harness' : 'Enterprise overview'}</strong><span>Quality intelligence workspace</span></div>
           <div className="topbar-actions">
             <label className="segment-control"><span className="sr-only">Segment</span><select value={workspace.segment} onChange={(event) => update({ segment: event.target.value })}><option>All segments</option>{segments.map((segment) => <option key={segment.name}>{segment.name}</option>)}</select></label>
             <button className="icon-button" aria-label="Help" aria-expanded={showHelp} onClick={() => setShowHelp(!showHelp)}><CircleHelp size={19} aria-hidden="true" /></button>

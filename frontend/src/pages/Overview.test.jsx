@@ -186,3 +186,49 @@ describe('quality API screens', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('service unavailable');
   });
 });
+
+describe('demand API screens', () => {
+  it('submits an intake and shows the persisted response', async () => {
+    const user = userEvent.setup();
+    let records = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (options.method === 'POST') {
+        const record = { id: 'DEM-test', ...JSON.parse(options.body), application: 'Claims Hub', status: 'New', approvalStatus: 'Pending', committedFte: 0 };
+        records = [record];
+        return { ok: true, status: 201, json: async () => record };
+      }
+      const items = url.includes('applications?') ? [{ id: 'APP-101', name: 'Claims Hub' }] : url.includes('/capacity?') ? [] : records;
+      return { ok: true, status: 200, json: async () => ({ items, total: items.length }) };
+    }));
+    window.history.replaceState({}, '', '/demand/intake');
+    render(<App />);
+    await user.type(await screen.findByLabelText('Initiative name'), 'Demo intake');
+    await user.type(screen.getByLabelText('Requestor'), 'Dana');
+    await user.selectOptions(screen.getByLabelText('Application', { exact: true }), 'APP-101');
+    await user.type(screen.getByLabelText('Requested date'), '2026-01-01');
+    await user.type(screen.getByLabelText('Target go-live date'), '2026-03-01');
+    await user.click(screen.getByRole('button', { name: 'Submit intake' }));
+    expect(await screen.findByText('Intake DEM-test saved to MongoDB.')).toBeInTheDocument();
+    expect(fetch.mock.calls.some(([url, options]) => url.endsWith('/api/v1/demand') && options.method === 'POST')).toBe(true);
+  });
+
+  it('displays network errors rather than fictional local demand', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    window.history.replaceState({}, '', '/demand');
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('service unavailable');
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
+
+  it('disables approval actions for a read-only persona', async () => {
+    localStorage.setItem('eqip.workspace.v1', JSON.stringify({ persona: 'Read Only User' }));
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      const items = url.includes('applications?') || url.includes('/capacity?') ? [] : [{ id: 'DEM-1', initiative: 'Example', portfolio: 'Insurance', segment: 'Insurance', applicationId: 'APP-101', application: 'Claims Hub', requestType: 'Integration Request', requestor: 'Dana', status: 'New', approvalStatus: 'Pending', estimatedFte: 1, committedFte: 0, goLiveDate: '2026-03-01', risk: 'Low' }];
+      return { ok: true, status: 200, json: async () => ({ items, total: items.length }) };
+    }));
+    window.history.replaceState({}, '', '/demand/approvals');
+    render(<App />);
+    expect(await screen.findByRole('button', { name: 'Approve' })).toBeDisabled();
+    expect(screen.getByText(/UI-only, not authentication/)).toBeInTheDocument();
+  });
+});

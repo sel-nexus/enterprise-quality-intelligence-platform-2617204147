@@ -42,3 +42,10 @@ export const getQuality = (kind) => request(`/api/v1/quality/${kind}?limit=100&o
 export const getQualityDetail = (kind, id) => request(`/api/v1/quality/${kind}/${encodeURIComponent(id)}`);
 export const reviewRelease = (id, payload) => request(`/api/v1/quality/releases/${encodeURIComponent(id)}/review`, { method: 'POST', body: JSON.stringify(payload) });
 export const waiveGate = (id, gate, payload) => request(`/api/v1/quality/releases/${encodeURIComponent(id)}/gates/${encodeURIComponent(gate)}/waiver`, { method: 'POST', body: JSON.stringify(payload) });
+
+/** Read persisted demand and its bounded capacity snapshots. */
+export const getDemand = () => request('/api/v1/demand?limit=100&offset=0');
+export const getCapacity = () => request('/api/v1/demand/capacity?limit=100&offset=0');
+export const createDemand = (payload) => request('/api/v1/demand', { method: 'POST', body: JSON.stringify(payload) });
+export const triageDemand = (id, payload) => request(`/api/v1/demand/${encodeURIComponent(id)}/triage`, { method: 'POST', body: JSON.stringify(payload) });
+export const approveDemand = (id, payload) => request(`/api/v1/demand/${encodeURIComponent(id)}/approval`, { method: 'POST', body: JSON.stringify(payload) });
