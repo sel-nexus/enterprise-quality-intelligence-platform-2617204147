@@ -1,6 +1,6 @@
 # EQIP demonstration: application inventory and testing
 
-This is a fictional demo, not a secure enterprise deployment. Applications, test assets, suites, execution history and schedules are stored in MongoDB through FastAPI; the overview's stored-application count is database-backed. Other dashboard metrics and external integrations remain simulated. Schedules are records only: no jobs run and no notifications are sent. Persona preferences remain in browser storage; mock persona controls are presentation only and the API has **no authentication or authorization**. Do not expose it or store real or sensitive data.
+This is a fictional demo, not a secure enterprise deployment. Applications, test assets, suites, execution history, schedules, releases, and governance procedures are stored in MongoDB through FastAPI; the overview's stored-application count is database-backed. Release reviews and gate waivers persist with their reason and mock reviewer in the release history. The sample recommendation and other scores are fixed illustrative values, not computed policy decisions, and do not change after a review or waiver. External integrations, monitoring and AI are not connected. Schedules are records only: no jobs run and no notifications are sent. Persona preferences remain in browser storage; mock persona controls are presentation only and the API has **no authentication or authorization**. Do not expose it or store real or sensitive data.
 
 ## Run locally
 
@@ -24,3 +24,5 @@ For deployment, host the SPA and FastAPI separately and configure a same-origin 
 ## Verify
 
 With a real local MongoDB running, from `backend/` run `PYTHONPATH=. "$HOME/venvs/eqip/bin/python" -m pytest -q tests/test_applications.py tests/test_testing.py tests/test_testing_service.py` after installing requirements in that fresh environment. Tests create and remove a uniquely named test database; override `TEST_MONGODB_URI` if needed. From `frontend/` run `npm test` and `npm run build`. Playwright specs are in `frontend/e2e`; they require running frontend and backend services and a real MongoDB. Inventory filters apply to the current 50-record page; totals are database-wide.
+
+For release and governance tests run `PYTHONPATH=. "$HOME/venvs/eqip/bin/python" -m pytest -q tests/test_quality.py tests/test_quality_service.py` from `backend/`. The quality API exposes bounded `/api/v1/quality/releases` and `/api/v1/quality/procedures` pages and detail routes, with review and gate-waiver POST actions under a release. The frontend shows the first 100 records per collection; filters apply to that loaded page. Decisions are demonstration records, not authorization or compliance certification.

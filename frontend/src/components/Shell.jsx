@@ -9,7 +9,8 @@ import { personaLanding } from '../data/store';
 
 const operationalLinks = {
   Applications: '/applications', 'HTH Home': '/hth', 'In-Sprint View': '/hth/in-sprint',
-  'Test Cases': '/hth/tests', Executions: '/hth/executions', Schedules: '/hth/schedules',
+  'Test Cases': '/hth/tests', Executions: '/hth/executions', Schedules: '/hth/schedules', 'Release Readiness': '/hth/releases',
+  'Governance & Compliance': '/governance', 'Quality Intelligence': '/post-deployment',
 };
 
 /** Present navigation without implying future workspaces already exist. */
@@ -54,7 +55,7 @@ export function Shell({ children }) {
               {expanded && <ul className="subnav">{group.items.map((item) => <li key={item}>{operationalLinks[item] ? <Link to={operationalLinks[item]} aria-current={location.pathname === operationalLinks[item] ? 'page' : undefined} onClick={() => setMobileOpen(false)}>{item}</Link> : <>{item} <span>· upcoming</span></>}</li>)}</ul>}
             </div>;
           })}
-          {navOther.map((item) => <div className="nav-item unavailable" key={item}><span className="nav-marker" aria-hidden="true">◇</span><span>{item}</span><span className="soon">Soon</span></div>)}
+          {navOther.map((item) => operationalLinks[item] ? <Link className={`nav-item ${location.pathname.startsWith(operationalLinks[item]) ? 'active' : ''}`} key={item} to={operationalLinks[item]} onClick={() => setMobileOpen(false)}><span className="nav-marker" aria-hidden="true">◇</span><span>{item}</span></Link> : <div className="nav-item unavailable" key={item}><span className="nav-marker" aria-hidden="true">◇</span><span>{item}</span><span className="soon">Soon</span></div>)}
         </div>
         <div className="sidebar-footer"><span className="online-dot" /> Simulated workspace <small>Local demo</small></div>
       </aside>

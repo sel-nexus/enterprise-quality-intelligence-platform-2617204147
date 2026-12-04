@@ -36,3 +36,9 @@ export const saveSchedule = (payload, id) => request(`/api/v1/testing/schedules$
 export const scheduleAction = (id, action) => request(`/api/v1/testing/schedules/${encodeURIComponent(id)}${action === 'delete' ? '' : `/${action}`}`, { method: action === 'delete' ? 'DELETE' : 'POST' });
 export const saveAsset = (payload, id) => request(`/api/v1/testing/test-assets${id ? `/${encodeURIComponent(id)}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
 export const assetAction = (id, action) => request(`/api/v1/testing/test-assets/${encodeURIComponent(id)}/${action}`, { method: 'POST' });
+
+/** Read a bounded collection of fictional quality records. */
+export const getQuality = (kind) => request(`/api/v1/quality/${kind}?limit=100&offset=0`);
+export const getQualityDetail = (kind, id) => request(`/api/v1/quality/${kind}/${encodeURIComponent(id)}`);
+export const reviewRelease = (id, payload) => request(`/api/v1/quality/releases/${encodeURIComponent(id)}/review`, { method: 'POST', body: JSON.stringify(payload) });
+export const waiveGate = (id, gate, payload) => request(`/api/v1/quality/releases/${encodeURIComponent(id)}/gates/${encodeURIComponent(gate)}/waiver`, { method: 'POST', body: JSON.stringify(payload) });

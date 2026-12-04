@@ -7,6 +7,7 @@ from app.core.config import Settings
 from app.core.seed import seed_database
 from app.routers.applications import router
 from app.routers.testing import router as testing_router
+from app.routers.quality import router as quality_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -26,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 await db[collection].create_index("applicationId")
             await db["test_assets"].create_index("suiteId")
             await db["test_executions"].create_index("suiteId")
+            await db["releases"].create_index("applicationId")
             if settings.seed_on_startup:
                 await seed_database(db)
             app.state.database = db
@@ -37,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=settings.origins, allow_methods=["*"], allow_headers=["*"])
     app.include_router(router)
     app.include_router(testing_router)
+    app.include_router(quality_router)
 
     @app.get("/api/health", tags=["health"])
     async def health() -> dict[str, str]:

@@ -153,3 +153,36 @@ describe('application inventory API', () => {
     expect(screen.queryByText('Claims Hub')).not.toBeInTheDocument();
   });
 });
+
+describe('quality API screens', () => {
+  it('loads a release and persists a review from the form', async () => {
+    const user = userEvent.setup();
+    let record = {
+      id: 'REL-301', name: 'Claims 24.4', applicationId: 'APP-101', application: 'Claims Hub', segment: 'Insurance',
+      recommendation: 'Ready with Risk', gates: [{ id: 'GATE-01', name: 'Test Planning Complete', status: 'Pass', evidence: 'Sample' }],
+      stories: [], features: [], defects: [], testCases: [], evidence: [], history: [], postDeployment: {},
+    };
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (options.method === 'POST') {
+        const payload = JSON.parse(options.body);
+        record = { ...record, reviewStatus: payload.decision, history: [{ type: 'Review', ...payload, at: 'today' }] };
+      }
+      return { ok: true, status: 200, json: async () => record };
+    }));
+    window.history.replaceState({}, '', '/releases/REL-301');
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: 'Claims 24.4' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /Test Planning Complete/ })).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Decision reason'), 'Reviewed evidence');
+    await user.click(screen.getByRole('button', { name: 'Save review' }));
+    expect(await screen.findByText(/Reviewed evidence/)).toBeInTheDocument();
+    expect(fetch.mock.calls.some(([url, options]) => url.endsWith('/REL-301/review') && options.method === 'POST')).toBe(true);
+  });
+
+  it('shows an error instead of fabricating a release on failure', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    window.history.replaceState({}, '', '/hth/releases');
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('service unavailable');
+  });
+});
