@@ -18,3 +18,9 @@ graphify-out/cache/
 graphify-out/cost.json
 playwright-report/
 test-results/
+visual-preflight-output/
+graphify-out/.graphify*
+graphify-out/GRAPH_REPORT.md
+graphify-out/graph.html
+.pytest_cache/
+*.pyc

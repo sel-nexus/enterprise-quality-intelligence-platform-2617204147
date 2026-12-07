@@ -1,6 +1,8 @@
 """Seed fictional applications that match the linked local examples."""
 from datetime import date, timedelta
+from pymongo import UpdateOne
 from pymongo.asynchronous.database import AsyncDatabase
+from app.core.seed_in_sprint import seed_in_sprint
 
 EXAMPLES = [
     ("Claims Hub", "Insurance", "Maya Patel", "Claims", "Production", "High", 84, "Java, Azure", "Production", "Claims 24.4", "Evidence review required"),
@@ -21,7 +23,7 @@ GATE_NAMES = [
 
 
 async def seed_database(db: AsyncDatabase) -> None:
-    """Insert each original example only if its identity is absent."""
+    """Insert fictional examples without overwriting existing records."""
     for index, (name, segment, owner, capability, lifecycle, criticality, score, technology, environment, release, governance) in enumerate(EXAMPLES):
         app_id = f"APP-{101 + index}"
         doc = {"_id": app_id, "name": name, "name_key": name.casefold(), "segment": segment, "owner": owner, "capability": capability, "lifecycle": lifecycle, "criticality": criticality, "score": score, "technology": technology, "environment": environment, "release": release, "governance": governance, "updated": "2025-05-12", "description": f"{capability} delivery and quality services."}
@@ -91,6 +93,25 @@ async def seed_database(db: AsyncDatabase) -> None:
             },
         }
         await db['releases'].update_one({'_id': record['_id']}, {'$setOnInsert': record}, upsert=True)
+        # These are fictional individual records, not a reconciliation of release summary counts.
+        if index != 3:
+            defect = {'_id': f'DEF-{401 + index}', 'title': [
+                'Claim adjustment rounding mismatch', 'Referral confirmation delayed',
+                'Eligibility response missing field', '', 'Access check rejects valid role'][index],
+                'applicationId': app_id, 'releaseId': record['_id'], 'executionId': execution_id if index == 4 else None,
+                'status': ['Open', 'In Review', 'Open', '', 'Open'][index],
+                'severity': ['Medium', 'Low', 'Critical', '', 'High'][index], 'owner': owner,
+                'description': 'Fictional defect recorded for demonstration; not synchronized with a tracker.'}
+            await db['defects'].update_one({'_id': defect['_id']}, {'$setOnInsert': defect}, upsert=True)
+        unit = {'_id': f'UNIT-{601 + index}', 'name': f'{capability} validation unit test',
+                'applicationId': app_id, 'releaseId': record['_id'], 'executionId': execution_id,
+                'status': ['Passed', 'Passed', 'Blocked', 'Passed', 'Failed'][index],
+                'framework': ['JUnit', 'Jest', 'JUnit', 'xUnit', 'pytest'][index],
+                'durationMs': [128, 74, 0, 96, 211][index], 'date': execution['date'],
+                'details': ['Expected adjustment returned', 'Referral validated', 'Environment unavailable',
+                            'Roster validation passed', 'Expected role was rejected'][index],
+                'source': 'Fictional sample; not a live test run or measured coverage.'}
+        await db['unit_results'].update_one({'_id': unit['_id']}, {'$setOnInsert': unit}, upsert=True)
         procedure = {'_id': f'PROC-{index + 1:02d}', 'name': f'{capability} release evidence review',
                      'description': 'Review the sample evidence before a release decision.',
                      'applicationId': app_id, 'releaseId': record['_id'], 'segment': segment,
@@ -136,10 +157,295 @@ async def seed_database(db: AsyncDatabase) -> None:
                         'confidenceHighFte': demand['estimatedFte'] + step % 3 + 1,
                         'source': 'Fictional snapshot; Workday and Fieldglass are not connected'}
             await db['capacity_snapshots'].update_one({'_id': snapshot['_id']}, {'$setOnInsert': snapshot}, upsert=True)
+    await seed_in_sprint(db)
+    await seed_inventory_history(db)
+    await seed_execution_results(db)
+    await seed_application_master(db)
     await seed_platform(db)
+    await seed_eqe_log(db)
+    await seed_adoption(db)
+    await seed_environments(db)
+    await seed_profiles(db)
+    await seed_admin_settings(db)
     schedule = {"_id": "SCH-1", "name": "Claims weekly regression", "applicationId": "APP-101", "suiteId": "SUITE-201", "environment": "QA", "frequency": "Weekly", "time": "08:00", "timezone": "America/New_York", "status": "Active", "owner": "Maya Patel"}
     if not await db["seed_deletions"].find_one({"_id": "SCH-1"}):
         await db["schedules"].update_one({"_id": "SCH-1"}, {"$setOnInsert": schedule}, upsert=True)
+
+
+async def seed_admin_settings(db: AsyncDatabase) -> None:
+    """Insert configurable demo settings without resetting saved values."""
+    defaults = [
+        ('segment', 'Segment Configuration', 'Available segments', 'Insurance, CenterWell, Growth, Corporate Functions, Shared Tech'),
+        ('application', 'Application Configuration', 'Default application lifecycle', 'Production'),
+        ('test-type', 'Test Type Configuration', 'Supported test types', 'Functional, Regression, API, Security, Performance, Accessibility'),
+        ('quality-gate', 'Quality Gate Configuration', 'Evidence threshold', 'Required evidence and approval'),
+        ('governance', 'Governance Rule Configuration', 'Review rule', 'Human review required'),
+        ('notification', 'Notification Configuration', 'Notification channels', 'In-app only'),
+        ('scheduler', 'Scheduler Configuration', 'Default schedule', 'Weekly at 08:00 UTC'),
+        ('integration', 'Integration Configuration', 'Connection mode', 'Simulated; no external connections'),
+        ('reference', 'Reference Data Management', 'Environment types', 'QA, Pre-Prod, Production'),
+        ('feature-flag', 'Feature Flag Management', 'Quality insights preview', 'Illustrative insights'),
+    ]
+    roles = [('Administrator', 'View, Create, Edit, Delete, Approve, Waive, Export, Configure, Execute, Administer'),
+             ('Executive', 'View, Export'), ('Segment Leader', 'View, Export'),
+             ('QE Leader', 'View, Create, Edit, Approve, Export'), ('QE Manager', 'View, Create, Edit, Execute'),
+             ('Engineer', 'View, Create, Edit, Execute'), ('Release Manager', 'View, Approve, Waive, Export'),
+             ('Auditor', 'View, Export'), ('Vendor', 'View'), ('Read Only', 'View')]
+    defaults += [(f'role-{index}', 'Role & permissions', role, permissions) for index, (role, permissions) in enumerate(roles, 1)]
+    for identifier, category, name, value in defaults:
+        doc = {'_id': identifier, 'category': category, 'name': name, 'value': value, 'enabled': True, 'history': []}
+        await db.platform_settings.update_one({'_id': identifier}, {'$setOnInsert': doc}, upsert=True)
+
+
+async def seed_application_master(db: AsyncDatabase) -> None:
+    """Add fictional catalog records only when their application references exist."""
+    services = [
+        ('Claims intake API', 'API', 'Accepts simulated claim submissions.'),
+        ('Care coordination service', 'Service', 'Coordinates fictional care referrals.'),
+        ('Enrollment eligibility API', 'API', 'Checks sample enrollment eligibility.'),
+        ('Workforce roster service', 'Service', 'Provides a fictional workforce roster.'),
+        ('Identity token service', 'Service', 'Issues simulated identity tokens.'),
+    ]
+    roles = ['Business Owner', 'Technology Owner', 'QE Owner']
+    contacts = [
+        ['Maya Patel', 'Nora Flores', 'Alex Kim'],
+        ['Jordan Lee', 'Samir Singh', 'Taylor Reed'],
+        ['Avery Brooks', 'Jamie Cruz', 'Elliot Park'],
+        ['Morgan Davis', 'Drew Bell', 'Robin Grant'],
+        ['Riley Chen', 'Chris Lane', 'Jules Stone'],
+    ]
+    for index, (name, category, description) in enumerate(services):
+        app_id = f'APP-{101 + index}'
+        target_id = f'APP-{101 + (index + 1) % len(services)}'
+        if not await db['applications'].find_one({'_id': app_id}):
+            continue
+        records = [{'_id': f'SVC-{index + 1:02d}', 'kind': 'apis', 'applicationId': app_id,
+                    'name': name, 'category': category, 'description': description}]
+        if await db['applications'].find_one({'_id': target_id}):
+            records.append({'_id': f'DEP-{index + 1:02d}', 'kind': 'dependencies', 'applicationId': app_id,
+                            'targetApplicationId': target_id, 'name': 'Delivery dependency',
+                            'category': 'Upstream application', 'description': 'Fictional dependency for shared delivery context.'})
+        for role_index, role in enumerate(roles):
+            person = contacts[index][role_index]
+            records.append({'_id': f'CONTACT-{index + 1:02d}-{role_index + 1}', 'kind': 'ownership',
+                            'applicationId': app_id, 'name': person, 'category': role,
+                            'email': f'{person.lower().replace(" ", ".")}@example.com',
+                            'description': 'Fictional demonstration contact; not a live directory.'})
+        for record in records:
+            await db['application_master_records'].update_one({'_id': record['_id']}, {'$setOnInsert': record}, upsert=True)
+
+
+async def seed_profiles(db: AsyncDatabase) -> None:
+    """Insert one fictional profile per selectable persona without resetting preferences."""
+    roles = [
+        ('Executive Leadership', 'Executive', 'Enterprise quality'),
+        ('Segment Leader', 'Segment Leader', 'Segment health'),
+        ('VP Quality Engineering', 'QE Leader', 'Quality operations'),
+        ('AVP Quality Engineering', 'QE Leader', 'Quality operations'),
+        ('Director Quality Engineering', 'QE Leader', 'Quality operations'),
+        ('Quality Engineering Manager', 'QE Manager', 'Quality operations'),
+        ('Quality Engineer', 'Engineer', 'Testing and execution'),
+        ('Automation Engineer', 'Engineer', 'Testing and execution'),
+        ('SDET', 'Engineer', 'Testing and execution'),
+        ('Developer', 'Engineer', 'Testing and execution'),
+        ('Product Owner', 'Engineer', 'Delivery quality'),
+        ('Scrum Master', 'Engineer', 'Delivery quality'),
+        ('Release Manager', 'Release Manager', 'Release readiness'),
+        ('Program Manager', 'QE Manager', 'Delivery quality'),
+        ('Application Owner', 'Engineer', 'Application health'),
+        ('Environment Manager', 'Engineer', 'Environment readiness'),
+        ('Test Data Engineer', 'Engineer', 'Testing and execution'),
+        ('Performance Engineer', 'Engineer', 'Testing and execution'),
+        ('Security Engineer', 'Engineer', 'Testing and execution'),
+        ('Accessibility Engineer', 'Engineer', 'Testing and execution'),
+        ('Production Support', 'Engineer', 'Production stability'),
+        ('Vendor Partner', 'Vendor', 'Assigned work'),
+        ('Auditor', 'Auditor', 'Governance and evidence'),
+        ('Platform Administrator', 'Administrator', 'Platform operations'),
+        ('Read Only User', 'Read Only', 'Enterprise quality'),
+    ]
+    names = ['Maya Patel', 'Jordan Lee', 'Avery Brooks', 'Morgan Davis', 'Riley Chen']
+    segments = ['Insurance', 'CenterWell', 'Growth', 'Corporate Functions', 'Shared Tech']
+    for index, (role, access, focus) in enumerate(roles):
+        doc = {'_id': role, 'name': names[index % 5], 'email': f'demo{index + 1:02d}@example.com',
+               'role': role, 'access': access, 'focus': focus, 'segment': segments[index % 5],
+               'preferences': {'savedFilters': [], 'favoriteApplications': [f'APP-{101 + index % 5}'],
+                               'favoriteSegments': [segments[index % 5]], 'notifications': 'in-app',
+                               'dashboard': 'standard', 'assistant': 'show', 'landingPage': 'persona'}}
+        await db['profiles'].update_one({'_id': role}, {'$setOnInsert': doc}, upsert=True)
+        user = {'_id': f'USER-{index + 2:02d}', 'name': doc['name'], 'email': doc['email'],
+                'role': role, 'segment': doc['segment'], 'applicationAccess': EXAMPLES[index % 5][0],
+                'permissionLevel': access, 'status': 'Active' if index % 5 else 'Inactive',
+                'lastLogin': 'Not authenticated', 'authenticationSource': 'None (demo)',
+                'manager': 'Not recorded', 'vendor': role == 'Vendor Partner', 'accessReviewDate': '2025-05-12'}
+        await db['platform_users'].update_one({'_id': user['_id']}, {'$setOnInsert': user}, upsert=True)
+
+
+async def seed_environments(db: AsyncDatabase) -> None:
+    """Insert linked fictional environment records without overwriting changes."""
+    for index, (name, segment, owner, capability, _, _, _, _, environment, release, _) in enumerate(EXAMPLES):
+        ready = index != 2
+        record = {'_id': f'ENV-{index + 1:03d}', 'name': f'{name} {environment}', 'type': environment,
+                  'applicationId': f'APP-{101 + index}', 'application': name, 'segment': segment, 'owner': owner,
+                  'availability': 'Available' if ready else 'Unavailable', 'health': 'Healthy' if ready else 'Down',
+                  'currentRelease': release, 'releaseId': f'REL-{301 + index}', 'activeUsers': index + 2,
+                  'maintenanceWindow': 'Sunday 02:00–04:00 UTC (sample)', 'lastRefreshDate': '2025-05-01',
+                  'dataRefreshStatus': 'Ready' if ready else 'Pending', 'dependencies': f'{capability} sample services',
+                  'capacity': 'Shared test capacity (illustrative)', 'monitoringLink': None,
+                  'incidentHistory': ['Fictional environment outage under review'] if not ready else ['No sample incidents recorded'],
+                  'readiness': 'Ready' if ready else 'Not Ready', 'history': [], 'reservations': []}
+        await db['environments'].update_one({'_id': record['_id']}, {'$setOnInsert': record}, upsert=True)
+
+
+async def seed_adoption(db: AsyncDatabase) -> None:
+    """Insert illustrative application-level measures without overwriting history."""
+    labels = ['Active Users', 'Segment Adoption', 'Application Adoption', 'Feature Usage',
+              'Test Repository Usage', 'Execution Volume', 'Automation Growth', 'AI Copilot Usage',
+              'AI Generated Tests', 'AI Generated Automation', 'AI Recommendation Adoption',
+              'Reduction in Manual Effort', 'Testing Cycle Time Improvement', 'Release Certification Time',
+              'Defect Reduction', 'Production Incident Reduction', 'Cost Avoidance', 'Productivity Gain',
+              'Business Value Delivered']
+    for index, (name, segment, *_rest) in enumerate(EXAMPLES):
+        values = [f'{124 - index * 13} users', f'{75 - index * 3}%', f'{68 + index * 2}%',
+                  f'{240 - index * 17} sessions', f'{80 - index * 4} visits', f'{130 - index * 11} runs',
+                  f'{12 + index}%', f'{43 - index * 4} sessions', f'{18 - index * 2} tests',
+                  f'{9 - index} assets', f'{55 + index * 2}%', f'{14 + index} hours',
+                  f'{8 + index}%', f'{3 + index} days', f'{6 + index}%', f'{4 + index}%',
+                  f'${12000 - index * 1100:,}', f'{10 + index}%', 'Illustrative benefit only']
+        doc = {'_id': f'ADOPT-{index + 1:02d}', 'applicationId': f'APP-{101 + index}',
+               'application': name, 'segment': segment, 'period': 'May 2025',
+               'source': 'Fictional sample values; not measured outcomes or AI predictions.',
+               'measures': [{'label': label, 'value': value} for label, value in zip(labels, values)]}
+        await db['adoption_snapshots'].update_one({'_id': doc['_id']}, {'$setOnInsert': doc}, upsert=True)
+
+
+async def seed_eqe_log(db: AsyncDatabase) -> None:
+    """Insert illustrative events referencing the seeded local portfolio."""
+    examples = [
+        ('Deployments', 'Automation', 'Care release deployed', 1, 'Deployed'),
+        ('Executions', 'Execution', 'Claims regression completed', 0, 'Passed'),
+        ('Environments', 'Test Data', 'Enrollment sample data refresh completed', 2, 'Ready'),
+        ('Alerts', 'Execution', 'Identity access check failed', 4, 'Failed'),
+        ('Governance', 'Governance', 'Claims evidence review required', 0, 'Review required'),
+        ('Environments', 'Service Virtualization', 'Care service simulation available', 1, 'Available'),
+        ('Deployments', 'Governance', 'Workforce release deployed', 3, 'Deployed'),
+        ('Executions', 'Automation', 'Care API suite completed', 1, 'Passed'),
+        ('Alerts', 'Test Data', 'Enrollment environment unavailable', 2, 'Blocked'),
+        ('Governance', 'Governance', 'Enrollment approval outstanding', 2, 'Pending'),
+        ('Environments', 'Service Virtualization', 'Identity service simulation reviewed', 4, 'Available'),
+        ('Executions', 'Execution', 'Workforce accessibility suite completed', 3, 'Passed'),
+        ('Alerts', 'Automation', 'Enrollment smoke run blocked', 2, 'Blocked'),
+        ('Deployments', 'Automation', 'Claims deployment planned', 0, 'Planned'),
+        ('Governance', 'Test Data', 'Care sample data reviewed', 1, 'Reviewed'),
+    ]
+    for number, (view, category, summary, index, status) in enumerate(examples):
+        name, segment, _, _, _, _, _, _, environment, _, _ = EXAMPLES[index]
+        event = {'_id': f'EQE-{number + 1:03d}', 'view': view, 'category': category,
+                 'timestamp': f'2025-05-{12 - number // 3:02d}T{15 - number % 3:02d}:00:00Z',
+                 'summary': summary, 'applicationId': f'APP-{101 + index}', 'application': name,
+                 'segment': segment, 'environment': environment, 'status': status,
+                 'executionId': f'EX-{501 + index}' if view in ('Executions', 'Alerts') else None,
+                 'releaseId': f'REL-{301 + index}' if view == 'Deployments' else None,
+                 'procedureId': f'PROC-{index + 1:02d}' if view == 'Governance' else None}
+        await db['eqe_events'].update_one({'_id': event['_id']}, {'$setOnInsert': event}, upsert=True)
+
+
+async def seed_inventory_history(db: AsyncDatabase) -> None:
+    """Add a linked portfolio and execution history using insert-only upserts."""
+    domains = ['Benefits', 'Provider', 'Pharmacy', 'Billing', 'Eligibility', 'Referral',
+               'Wellness', 'Payment', 'Coverage', 'Analytics', 'Contact', 'Credentialing', 'Appeals']
+    products = ['Relay', 'Workbench', 'Exchange', 'Registry', 'Insights', 'Coordinator',
+                'Operations', 'Service', 'Dashboard', 'Console', 'Navigator', 'Pipeline',
+                'Manager', 'Workspace', 'Monitor']
+    owners = ['Quinn Rivera', 'Cameron Wells', 'Sasha Monroe', 'Taylor Nash', 'Devon Price',
+              'Parker Bell', 'Reese Morgan', 'Emery Blake', 'Casey Sutton', 'Ari Bennett']
+    segments = ['Insurance', 'CenterWell', 'Growth', 'Corporate Functions', 'Shared Tech']
+    checks = ['core journey', 'boundary validation', 'error recovery', 'access control',
+              'data reconciliation', 'integration contract']
+    kinds = ['Regression', 'Functional', 'Negative', 'Security', 'Functional', 'API']
+    operations = {name: [] for name in ('applications', 'test_suites', 'test_assets', 'test_executions')}
+    for index in range(195):
+        domain, product = domains[index // len(products)], products[index % len(products)]
+        name = f'{domain} {product}'
+        app_id, suite_id = f'APP-{1000 + index}', f'SUITE-{1000 + index}'
+        owner = owners[(index * 7 + index // 10) % len(owners)]
+        environment = ['QA', 'Pre-Prod', 'Production'][index % 3]
+        release = f'{domain} {2 + index % 8}.{index % 10}'
+        app = {'_id': app_id, 'name': name, 'name_key': name.casefold(),
+               'segment': segments[(index + index // 13) % len(segments)], 'owner': owner,
+               'capability': domain, 'lifecycle': ['Production', 'UAT', 'Pre-Prod', 'Retiring'][index % 4],
+               'criticality': ['High', 'Medium', 'Low'][index % 3], 'score': 55 + (index * 7) % 46,
+               'technology': ['Java, Azure', 'Python, Kafka', 'React, Node', '.NET, Azure'][index % 4],
+               'environment': environment, 'release': release,
+               'governance': ['Evidence complete', 'Evidence review required', 'Approval outstanding'][index % 3],
+               'updated': (date(2025, 5, 12) - timedelta(days=index % 90)).isoformat(),
+               'description': f'Fictional {domain.lower()} quality and delivery services.'}
+        suite = {'_id': suite_id, 'applicationId': app_id, 'name': f'{name} quality suite',
+                 'owner': owner, 'frequency': ['Daily', 'Weekly', 'Monthly'][index % 3],
+                 'environment': environment, 'approval': 'Approved', 'data': 'Synthetic sample data', 'release': release}
+        for collection, document in (('applications', app), ('test_suites', suite)):
+            operations[collection].append(UpdateOne({'_id': document['_id']}, {'$setOnInsert': document}, upsert=True))
+        for item, check in enumerate(checks):
+            number = index * len(checks) + item
+            test_name = f'{domain} {check}'
+            asset = {'_id': f'TC-{100000 + number}', 'name': test_name, 'name_key': test_name.casefold(),
+                     'applicationId': app_id, 'suiteId': suite_id, 'type': kinds[item],
+                     'automation': 'Manual' if (index + item) % 3 == 0 else 'Automated',
+                     'owner': owner, 'priority': ['High', 'Medium', 'Low'][(index + item) % 3],
+                     'status': 'Active', 'approval': 'Approved', 'requirement': f'STORY-{100000 + number}'}
+            status = ['Passed', 'Passed', 'Passed', 'Failed', 'Blocked'][(index + item) % 5]
+            execution = {'_id': f'EX-{100000 + number}', 'suiteId': suite_id, 'applicationId': app_id,
+                         'status': status, 'environment': environment,
+                         'date': (date(2025, 5, 12) - timedelta(days=(index * 3 + item * 7) % 120)).isoformat(),
+                         'duration': f'{8 + (index + item * 3) % 44} min',
+                         'trigger': ['Pipeline', 'Scheduled', 'Manual'][(index + item) % 3],
+                         'build': f'#{400 + index * 6 + item}', 'executor': owner,
+                         'failure': {'Failed': 'Validation mismatch', 'Blocked': 'Environment unavailable'}.get(status, 'None recorded')}
+            for collection, document in (('test_assets', asset), ('test_executions', execution)):
+                operations[collection].append(UpdateOne({'_id': document['_id']}, {'$setOnInsert': document}, upsert=True))
+    for collection, batch in operations.items():
+        await db[collection].bulk_write(batch, ordered=True)
+
+
+async def seed_execution_results(db: AsyncDatabase) -> None:
+    """Insert fictional per-run results and build history without resetting records."""
+    await db.execution_results.create_index([('executionId', 1), ('status', 1), ('_id', 1)])
+    await db.execution_builds.create_index([('executionId', 1), ('sequence', -1)])
+    results, builds = [], []
+    for index in range(5):
+        execution_id, suite_id, app_id = f'EX-{501 + index}', f'SUITE-{201 + index}', f'APP-{101 + index}'
+        execution = await db.test_executions.find_one({'_id': execution_id, 'suiteId': suite_id, 'applicationId': app_id})
+        suite = await db.test_suites.find_one({'_id': suite_id, 'applicationId': app_id})
+        if not execution or not suite or not await db.applications.find_one({'_id': app_id}):
+            continue
+        for item in range(4):
+            asset = await db.test_assets.find_one({'_id': f'TC-{1000 + index * 4 + item}', 'suiteId': suite_id, 'applicationId': app_id})
+            if not asset:
+                continue
+            status = 'ERROR' if index == 2 else 'FAILED' if index == 4 and item == 3 else 'PASSED'
+            error = {'ERROR': 'Environment unavailable', 'FAILED': 'Expected role was rejected'}.get(status, '')
+            doc = {'_id': f'RES-{execution_id}-{item}', 'executionId': execution_id, 'suiteId': suite_id,
+                   'applicationId': app_id, 'testKey': asset['_id'], 'summary': asset['name'],
+                   'status': status, 'analysis': 'Root-caused' if status == 'FAILED' else 'In Progress' if status == 'ERROR' else 'Not Started',
+                   'errorDescription': error, 'history': 'Simulated run', 'report': f'Sample report RPT-{index + 1}-{item + 1}',
+                   'evidence': [{'type': 'Log', 'reference': f'LOG-{index + 1}-{item + 1}', 'description': 'Fictional log metadata; no file is connected.'},
+                                {'type': 'Screenshot', 'reference': f'IMG-{index + 1}-{item + 1}', 'description': 'Fictional screenshot metadata; no file is connected.'}],
+                   'source': 'Simulated; no external integration'}
+            results.append(UpdateOne({'_id': doc['_id']}, {'$setOnInsert': doc}, upsert=True))
+        for sequence in range(24):
+            hidden = sequence == 7
+            doc = {'_id': f'BUILD-{execution_id}-{sequence:02}', 'executionId': execution_id,
+                   'suiteId': suite_id, 'applicationId': app_id, 'sequence': sequence,
+                   'build': f'#{184 - index - sequence}', 'date': (date(2025, 5, 12 - index) - timedelta(days=sequence)).isoformat(),
+                   'available': not hidden,
+                   'passed': None if hidden else (0 if index == 2 else 3 if index == 4 else 4) if sequence == 0 else 3 if sequence % 4 == 0 else 4,
+                   'failed': None if hidden else (1 if index == 4 else 0) if sequence == 0 else 1 if sequence % 4 == 0 else 0,
+                   'other': None if hidden else 4 if sequence == 0 and index == 2 else 0, 'source': 'Simulated build history'}
+            builds.append(UpdateOne({'_id': doc['_id']}, {'$setOnInsert': doc}, upsert=True))
+    if results:
+        await db.execution_results.bulk_write(results, ordered=True)
+    if builds:
+        await db.execution_builds.bulk_write(builds, ordered=True)
 
 
 async def seed_platform(db: AsyncDatabase) -> None:

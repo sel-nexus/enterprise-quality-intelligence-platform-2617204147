@@ -27,9 +27,15 @@ async def invoke(operation):
 
 
 @router.get('/quality/{kind}')
-async def listing(kind: Kind, db: Database, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)) -> dict:
-    """List a bounded page of release or procedure records."""
-    return await service(db).list(COLLECTIONS[kind], limit, offset)
+async def listing(kind: Kind, db: Database, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=2147483647), applicationId: str | None = Query(None, min_length=1, max_length=80)) -> dict:
+    """List a bounded page, rejecting an empty application filter."""
+    return await service(db).list(COLLECTIONS[kind], limit, offset, applicationId)
+
+
+@router.get('/quality/releases/{record_id}/suites')
+async def release_suites(record_id: str, db: Database, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=2147483647)) -> dict:
+    """List a bounded page of suites linked to a release."""
+    return await invoke(service(db).release_suites(record_id, limit, offset))
 
 
 @router.get('/quality/{kind}/{record_id}')

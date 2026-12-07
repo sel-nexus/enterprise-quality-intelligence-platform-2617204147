@@ -1,0 +1,40 @@
+/** Verify the EQE log journey against actual backend event responses. */
+import { test, expect } from '@playwright/test';
+
+test('browse, filter, paginate and follow linked EQE events', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/');
+  const initial = page.waitForResponse((response) => response.url().includes('/api/v1/eqe-log?'));
+  await page.getByRole('link', { name: 'EQE Log', exact: true }).click();
+  const initialResponse = await initial;
+  expect(initialResponse.status()).toBe(200);
+  const first = await initialResponse.json();
+  expect(first.total).toBeGreaterThan(5);
+  await expect(page.getByText(first.items[0].summary)).toBeVisible();
+  const nextResponse = page.waitForResponse((response) => response.url().includes('/api/v1/eqe-log?') && new URL(response.url()).searchParams.get('offset') === '5');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const next = await (await nextResponse).json();
+  expect(next.offset).toBe(5);
+  await expect(page.getByText(next.items[0].summary)).toBeVisible();
+  const filteredResponse = page.waitForResponse((response) => response.url().includes('/api/v1/eqe-log?') && new URL(response.url()).searchParams.get('view') === 'Alerts');
+  await page.getByRole('button', { name: 'Alerts', exact: true }).click();
+  const filtered = await (await filteredResponse).json();
+  expect(filtered.offset).toBe(0);
+  expect(filtered.items.every((item) => item.view === 'Alerts')).toBe(true);
+  await expect(page.getByText(filtered.items[0].summary)).toBeVisible();
+  const categoryResponse = page.waitForResponse((response) => response.url().includes('/api/v1/eqe-log?') && new URL(response.url()).searchParams.get('category') === 'Execution');
+  await page.getByLabel('Category').selectOption('Execution');
+  const category = await (await categoryResponse).json();
+  expect(category.total).toBe(1);
+  expect(category.items[0].view).toBe('Alerts');
+  await expect(page.getByText(category.items[0].summary)).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Category')).toHaveValue('Execution');
+  await expect(page.getByText(category.items[0].summary)).toBeVisible();
+  const execution = page.waitForResponse((response) => response.url().endsWith(`/api/v1/testing/executions/${category.items[0].executionId}`));
+  await page.getByRole('link', { name: category.items[0].executionId }).click();
+  expect((await execution).status()).toBe(200);
+  expect(errors).toEqual([]);
+});

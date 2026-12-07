@@ -1,6 +1,6 @@
 /** Present stored demand and illustrative capacity planning views. */
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { Panel } from '../components/Primitives';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { canSaveAction } from '../data/store';
@@ -33,7 +33,9 @@ export default function Demand() {
   const [reason, setReason] = useState('');
   const [status, setStatus] = useState('In Review');
   const [commitment, setCommitment] = useState('0');
-  const [search, setSearch] = useState('');
+  const [params, setParams] = useSearchParams();
+  const search = params.get('search') || '';
+  const setSearch = (value) => { const next = new URLSearchParams(params); if (value) next.set('search', value); else next.delete('search'); setParams(next, { replace: true }); };
   const [scenario, setScenario] = useState('0');
   const [notice, setNotice] = useState('');
   const allowed = canSaveAction(workspace.persona);
@@ -122,7 +124,7 @@ export default function Demand() {
           <label>Requestor<input name="requestor" value={form.requestor} onChange={change} required maxLength={100} /></label>
           <label>Segment<select name="segment" value={form.segment} onChange={change}>{segments.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>
           <label>Portfolio<select name="portfolio" value={form.portfolio} onChange={change}>{segments.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>
-          <label>Application<select name="applicationId" value={form.applicationId} onChange={change} required><option value="">Select application</option>{data.applications.items.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+          <label>Application<select aria-label="Application" name="applicationId" value={form.applicationId} onChange={change} required><option value="">Select application</option>{data.applications.items.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
           <label>Business priority<select name="priority" value={form.priority} onChange={change}>{['High', 'Medium', 'Low'].map((item) => <option key={item}>{item}</option>)}</select></label>
           <label>Risk level<select name="risk" value={form.risk} onChange={change}>{['High', 'Medium', 'Low'].map((item) => <option key={item}>{item}</option>)}</select></label>
           <label>Requested date<input type="date" name="requestedDate" value={form.requestedDate} onChange={change} required /></label>

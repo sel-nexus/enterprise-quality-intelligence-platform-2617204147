@@ -176,3 +176,8 @@ footer { display: flex; gap: 8px; padding: 20px 32px; border-top: 1px solid var(
 .demand-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 14px 0; border-block: 1px solid var(--border); }
 .demand-nav a { font-size: 12px; text-decoration: none; }
 .demand-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.report-value { margin-top: 10px; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.report-export { margin-top: 20px; }
+.report-export select, .operations-list > label select { margin-left: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 4px; max-width: 100%; }
+.master-scope { padding: 14px 16px; border-left: 3px solid var(--primary); background: var(--surface-tint); color: var(--forest); font-size: 12px; }
+.master-pagination { padding: 14px 20px; font-size: 12px; }

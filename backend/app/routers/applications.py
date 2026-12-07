@@ -1,15 +1,30 @@
 """Expose the application inventory and its overview counts."""
-from typing import Annotated
+import logging
+from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pymongo.asynchronous.database import AsyncDatabase
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 from app.core.database import get_database
 from app.repositories.applications import ApplicationRepository
-from app.schemas.applications import Application, ApplicationCreate, ApplicationPage, ApplicationPatch, Overview
+from app.schemas.applications import Application, ApplicationCreate, ApplicationPage, ApplicationPatch, MasterPage, Overview, Segment
 from app.services.applications import ApplicationService
 
 router = APIRouter(prefix="/api/v1", tags=["applications"])
 Database = Annotated[AsyncDatabase, Depends(get_database)]
+logger = logging.getLogger(__name__)
+
+
+@router.get("/application-master/{kind}", response_model=MasterPage)
+async def list_master_records(kind: Literal['apis', 'dependencies', 'ownership'], db: Database,
+                              limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
+                              applicationId: str | None = Query(None, min_length=1, max_length=100),
+                              segment: Segment | None = None,
+                              search: str | None = Query(None, min_length=1, max_length=100)) -> dict:
+    """Browse fictional records with bounded server-side filters."""
+    result = await ApplicationService(ApplicationRepository(db)).list_master(kind, limit, offset, applicationId, segment, search)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return result
 
 
 @router.get("/applications", response_model=ApplicationPage)
@@ -51,4 +66,8 @@ async def patch_application(app_id: str, payload: ApplicationPatch, db: Database
 @router.get("/overview", response_model=Overview)
 async def overview(db: Database) -> dict:
     """Return actual inventory counts, not enterprise quality metrics."""
-    return await ApplicationRepository(db).counts()
+    try:
+        return await ApplicationRepository(db).counts()
+    except PyMongoError as exc:
+        logger.warning("Unable to retrieve overview counts from MongoDB")
+        raise HTTPException(status_code=503, detail="Database unavailable") from exc

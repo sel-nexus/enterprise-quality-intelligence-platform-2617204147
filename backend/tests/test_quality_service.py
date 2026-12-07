@@ -83,6 +83,29 @@ async def test_get_returns_public_record_and_rejects_missing(quality_service, co
 
 
 @pytest.mark.asyncio
+async def test_release_suites_returns_bounded_stable_pages_and_missing_release(quality_service):
+    service, db = quality_service
+    await db.releases.insert_one({'_id': 'REL-TEST', 'applicationId': 'APP-TEST', 'suiteId': 'SUITE-A'})
+    await db.test_suites.insert_many([
+        {'_id': 'SUITE-A', 'applicationId': 'APP-TEST', 'name': 'Legacy'},
+        {'_id': 'SUITE-B', 'applicationId': 'APP-TEST', 'releaseId': 'REL-TEST', 'name': 'Linked'},
+        {'_id': 'SUITE-C', 'applicationId': 'APP-TEST', 'releaseId': 'REL-TEST', 'name': 'Later'},
+        {'_id': 'SUITE-D', 'applicationId': 'OTHER', 'releaseId': 'REL-TEST'},
+        {'_id': 'SUITE-E', 'applicationId': 'APP-TEST', 'releaseId': 'OTHER'},
+    ])
+    first = await service.release_suites('REL-TEST', 2, 0)
+    assert [item['id'] for item in first['items']] == ['SUITE-A', 'SUITE-B']
+    assert all('_id' not in item for item in first['items'])
+    assert (first['total'], first['limit'], first['offset']) == (3, 2, 0)
+    last = await service.release_suites('REL-TEST', 2, 2)
+    assert [item['id'] for item in last['items']] == ['SUITE-C']
+    assert (last['total'], last['limit'], last['offset']) == (3, 2, 2)
+    assert await service.release_suites('REL-TEST', 2, 3) == {'items': [], 'total': 3, 'limit': 2, 'offset': 3}
+    with pytest.raises(QualityError, match='^Release not found$'):
+        await service.release_suites('missing', 2, 0)
+
+
+@pytest.mark.asyncio
 async def test_review_transitions_and_persists_audit_without_changing_recommendation(quality_service):
     service, db = quality_service
     before = await service.get('releases', 'REL-301')

@@ -1,6 +1,30 @@
 /** Load linked operational records from the API, without browser-storage fallback. */
 import { useEffect, useState } from 'react';
-import { getApplications, getTesting, saveSchedule, scheduleAction } from './api';
+import { getApplication, getApplications, getTesting, saveSchedule, scheduleAction } from './api';
+
+/** Call inventory-specific endpoints and surface failures without a local fallback. */
+async function inventoryRequest(path, options = {}) {
+  const base = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+  let response;
+  try {
+    response = await fetch(`${base}${path}`, options);
+  } catch {
+    throw new Error('Application service unavailable. Check the API connection and try again.');
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(typeof body.detail === 'string' ? body.detail : 'Please check the submitted file.');
+  }
+  return response.json();
+}
+
+/** Import JSON or CSV content as new test assets. */
+export const importAssets = (format, content) => inventoryRequest('/api/v1/testing/test-assets/import', {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format, content }),
+});
+
+/** Read retained snapshots for one test asset. */
+export const getAssetHistory = (id) => inventoryRequest(`/api/v1/testing/test-assets/${encodeURIComponent(id)}/history`);
 
 /** Filter application records by search and selected inventory controls. */
 export function filterApplications(applications, filters = {}) {
@@ -17,7 +41,12 @@ export async function loadOperations(applicationId = '') {
   const [applications, suites, tests, executions, schedules] = await Promise.all([
     getApplications(100), getTesting('test-suites', filters), getTesting('test-assets', filters), getTesting('executions', filters), getTesting('schedules', filters),
   ]);
-  return { applications: applications.items, suites: suites.items, tests: tests.items, executions: executions.items, schedules: schedules.items,
+  const selected = applicationId && !applications.items.some((app) => app.id === applicationId)
+    ? await getApplication(applicationId) : null;
+  if (applicationId && !selected && !applications.items.some((app) => app.id === applicationId)) {
+    throw new Error('Application not found');
+  }
+  return { applications: selected ? [...applications.items, selected] : applications.items, suites: suites.items, tests: tests.items, executions: executions.items, schedules: schedules.items,
     truncated: [applications, suites, tests, executions, schedules].some((page) => page.total > page.items.length) };
 }
 

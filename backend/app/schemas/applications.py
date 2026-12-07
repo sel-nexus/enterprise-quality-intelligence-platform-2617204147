@@ -67,6 +67,31 @@ class ApplicationPage(BaseModel):
     offset: int
 
 
+class MasterRecord(BaseModel):
+    """Expose a fictional catalog record and its current application references."""
+
+    id: str
+    kind: Literal['apis', 'dependencies', 'ownership']
+    applicationId: str
+    application: str
+    segment: Segment
+    name: str
+    description: str
+    category: str
+    targetApplicationId: str | None = None
+    targetApplication: str | None = None
+    email: str | None = None
+
+
+class MasterPage(BaseModel):
+    """Describe a bounded, filtered catalog page."""
+
+    items: list[MasterRecord]
+    total: int
+    limit: int
+    offset: int
+
+
 class Overview(BaseModel):
     """Expose counts calculated from stored applications."""
 

@@ -28,6 +28,14 @@ class ApplicationService:
         document = await self.repository.get(app_id)
         return present(document) if document else None
 
+    async def list_master(self, kind: str, limit: int, offset: int, app_id: str | None,
+                          segment: str | None, search: str | None) -> dict[str, Any] | None:
+        """Return filtered catalog records or signal a missing selected application."""
+        if app_id and not await self.repository.get(app_id):
+            return None
+        items, total = await self.repository.list_master(kind, limit, offset, app_id, segment, search)
+        return {"items": [present(item) for item in items], "total": total, "limit": limit, "offset": offset}
+
     async def create(self, payload: ApplicationCreate) -> dict[str, Any]:
         """Create an independently identified inventory record."""
         fields = payload.model_dump()

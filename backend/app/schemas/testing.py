@@ -9,6 +9,19 @@ class Fields(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class SuiteInput(Fields):
+    """Describe a new suite and its testing requirements."""
+    name: str = Field(min_length=1, max_length=120)
+    applicationId: str = Field(min_length=1, max_length=80)
+    owner: str = Field(min_length=1, max_length=100)
+    frequency: Literal["Daily", "Weekly", "Monthly"]
+    environment: str = Field(min_length=1, max_length=80)
+    data: str = Field(min_length=1, max_length=120)
+    releaseId: str | None = Field(default=None, min_length=1, max_length=80)
+    # Preserve only the old explicit unlinked sentinel; names are not identifiers.
+    release: Literal["Not linked"] | None = None
+
+
 class ScheduleInput(Fields):
     """Describe the editable fields of a simulated schedule."""
     name: str = Field(min_length=1, max_length=120)
@@ -41,3 +54,9 @@ class AssetInput(Fields):
     owner: str = Field(min_length=1, max_length=100)
     priority: Literal["High", "Medium", "Low"]
     requirement: str = Field(min_length=1, max_length=120)
+
+
+class AssetImport(Fields):
+    """Accept a bounded JSON or CSV document containing asset inputs."""
+    format: Literal["json", "csv"]
+    content: str = Field(min_length=1, max_length=1000000)

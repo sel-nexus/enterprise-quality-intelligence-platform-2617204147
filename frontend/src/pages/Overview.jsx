@@ -74,7 +74,7 @@ export default function Overview() {
         <div className="filter-grid">
           {filterFields.map(([key, label]) => (
             <label key={key}>{label}
-              <select value={filters[key]} onChange={(event) => setFilter(key, event.target.value)}>
+              <select aria-label={label} value={filters[key]} onChange={(event) => setFilter(key, event.target.value)}>
                 <option value="All">All</option>
                 {[...new Set(segmentExamples.map((item) => item[key]))].map((value) => <option key={value}>{value}</option>)}
               </select>

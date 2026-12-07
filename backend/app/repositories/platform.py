@@ -1,4 +1,5 @@
 """Read and update simulated platform records in MongoDB."""
+from typing import List
 from pymongo import ReturnDocument
 from pymongo.asynchronous.database import AsyncDatabase
 
@@ -37,3 +38,43 @@ class PlatformRepository:
             {'_id': record_id, 'status': 'Pending'},
             {'$set': {'status': event['decision']}, '$push': {'history': event}},
             return_document=ReturnDocument.AFTER)
+
+    async def demo_role(self, role: str) -> dict | None:
+        """Look up an existing demo role and its displayed access level."""
+        return await self.db.profiles.find_one({'_id': role})
+
+    async def update_user(self, record_id: str, fields: dict) -> dict | None:
+        """Update only the simulated user's role and status fields."""
+        return await self.db.platform_users.find_one_and_update(
+            {'_id': record_id}, {'$set': fields}, return_document=ReturnDocument.AFTER)
+
+    async def settings(self) -> List[dict]:
+        """Read the fixed, bounded demonstration settings catalog."""
+        return await self.db.platform_settings.find({}, {'history': 0}).sort('_id', 1).limit(100).to_list(None)
+
+    async def setting(self, record_id: str) -> dict | None:
+        """Find one configured demo setting."""
+        return await self.db.platform_settings.find_one({'_id': record_id})
+
+    async def update_setting(self, record_id: str, value: str, enabled: bool, event: dict, old: dict) -> dict | None:
+        """Atomically persist a setting and its bounded audit history."""
+        return await self.db.platform_settings.find_one_and_update(
+            {'_id': record_id, 'value': old['value'], 'enabled': old['enabled']},
+            {'$set': {'value': value, 'enabled': enabled},
+             '$push': {'history': {'$each': [event], '$slice': -100}}},
+            return_document=ReturnDocument.AFTER)
+
+    async def setting_audit(self, limit: int, offset: int) -> tuple[List[dict], int]:
+        """Read a bounded page of setting history, newest first."""
+        pipeline = [{'$unwind': '$history'}, {'$replaceRoot': {'newRoot': '$history'}},
+                    {'$sort': {'at': -1, 'eventId': -1}},
+                    {'$facet': {'items': [{'$skip': offset}, {'$limit': limit}], 'count': [{'$count': 'total'}]}}]
+        rows = await (await self.db.platform_settings.aggregate(pipeline)).to_list(None)
+        page = rows[0] if rows else {'items': [], 'count': []}
+        return page['items'], page['count'][0]['total'] if page['count'] else 0
+
+    async def health(self) -> dict:
+        """Check local Mongo reachability and sample record counts."""
+        await self.db.command('ping')
+        return {'database': 'reachable', 'settingsCount': await self.db.platform_settings.count_documents({}),
+                'usersCount': await self.db.platform_users.count_documents({})}

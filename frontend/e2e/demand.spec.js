@@ -41,3 +41,36 @@ test('submit, triage and approve a demand through the UI', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Rolling 12-month demand versus capacity' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('intake prevents a go-live date before the requested date', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const requests = [];
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().endsWith('/api/v1/demand')) requests.push(request.url());
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Demand Management' }).click();
+  const applications = page.waitForResponse((response) => response.url().includes('/api/v1/applications?'));
+  await page.getByRole('link', { name: 'Demand Home', exact: true }).click();
+  const applicationResponse = await applications;
+  expect(applicationResponse.status()).toBe(200);
+  const applicationData = await applicationResponse.json();
+  expect(applicationData.items.some((item) => item.id === 'APP-101')).toBe(true);
+  await page.getByRole('link', { name: 'New Intake', exact: true }).click();
+  await page.getByLabel('Initiative name').fill('Invalid date example');
+  await page.getByLabel('Requestor').fill('Demo tester');
+  await page.getByLabel('Application', { exact: true }).selectOption('APP-101');
+  await page.getByLabel('Requested date').fill('2026-03-01');
+  const goLive = page.getByLabel('Target go-live date');
+  await goLive.fill('2026-01-01');
+  await page.getByRole('button', { name: 'Submit intake' }).click();
+  await expect(goLive).toBeFocused();
+  expect(await goLive.evaluate((input) => input.validity.rangeUnderflow)).toBe(true);
+  expect(requests).toEqual([]);
+  await expect(page.getByLabel('Initiative name')).toHaveValue('Invalid date example');
+  await goLive.fill('2026-03-01');
+  expect(await goLive.evaluate((input) => input.validity.valid)).toBe(true);
+  expect(errors).toEqual([]);
+});

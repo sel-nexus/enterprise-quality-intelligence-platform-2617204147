@@ -20,9 +20,9 @@ class QualityService:
         """Convert the stored identifier to its public form."""
         return {'id': str(record['_id']), **{key: value for key, value in record.items() if key != '_id'}}
 
-    async def list(self, collection: str, limit: int, offset: int) -> dict:
-        """Return a page of stored records."""
-        items, total = await self.repo.list(collection, limit, offset)
+    async def list(self, collection: str, limit: int, offset: int, application_id: str | None = None) -> dict:
+        """Return a page of stored records for an optional application."""
+        items, total = await self.repo.list(collection, limit, offset, application_id)
         return {'items': [self.public(item) for item in items], 'total': total, 'limit': limit, 'offset': offset}
 
     async def get(self, collection: str, record_id: str) -> dict:
@@ -31,6 +31,14 @@ class QualityService:
         if record is None:
             raise QualityError('Record not found')
         return self.public(record)
+
+    async def release_suites(self, record_id: str, limit: int, offset: int) -> dict:
+        """Return a bounded page of suites connected to an existing release."""
+        release = await self.repo.get('releases', record_id)
+        if release is None:
+            raise QualityError('Release not found')
+        items, total = await self.repo.release_suites(release, limit, offset)
+        return {'items': [self.public(item) for item in items], 'total': total, 'limit': limit, 'offset': offset}
 
     async def review(self, record_id: str, payload: DecisionInput) -> dict:
         """Persist a human-entered review without changing the sample recommendation."""

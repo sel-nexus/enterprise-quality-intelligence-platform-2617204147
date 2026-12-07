@@ -1,6 +1,110 @@
 /** Exercise real testing journeys through the browser and backend. */
 import { test, expect } from '@playwright/test';
 
+test('new application links a suite, asset, and schedule', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const appName = `Journey application ${suffix}`;
+  const suiteName = `Journey suite ${suffix}`;
+  const assetName = `Journey asset ${suffix}`;
+  const scheduleName = `Journey schedule ${suffix}`;
+
+  await page.goto('/applications');
+  await page.getByRole('button', { name: 'Add application' }).click();
+  await page.getByLabel('Application name').fill(appName);
+  await page.getByLabel('Owner', { exact: true }).fill('Dana');
+  await page.getByLabel('Business capability').fill('Benefits');
+  const appCreated = page.waitForResponse((response) => response.url().endsWith('/api/v1/applications') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Save application' }).click();
+  const appResponse = await appCreated;
+  expect(appResponse.status()).toBe(201);
+  const application = await appResponse.json();
+  expect(application.name).toBe(appName);
+
+  const initialApplications = page.waitForResponse((response) => response.url().includes('/api/v1/applications?') && response.request().method() === 'GET');
+  await page.getByRole('button', { name: 'HTH', exact: true }).click();
+  await page.getByRole('link', { name: 'Test Cases', exact: true }).click();
+  expect((await initialApplications).status()).toBe(200);
+  const suiteApplication = page.getByLabel('Suite application');
+  await expect(suiteApplication.locator('option').nth(1)).toBeAttached();
+  for (let i = 0; i < 100 && await suiteApplication.locator(`option[value="${application.id}"]`).count() === 0; i += 1) {
+    const next = page.getByRole('button', { name: 'Next applications' });
+    await expect(next).toBeEnabled();
+    const pageLoaded = page.waitForResponse((response) => response.url().includes('/api/v1/applications?') && response.url().includes(`offset=${(i + 1) * 100}`));
+    await next.click();
+    expect((await pageLoaded).status()).toBe(200);
+    await expect(page.getByLabel('Testing application scope', { exact: true }).locator('..').locator('..')).toContainText(`Applications ${(i + 1) * 100 + 1}–`);
+  }
+  await suiteApplication.selectOption(application.id);
+  await page.getByLabel('Suite name').fill(suiteName);
+  await page.getByLabel('Suite owner').fill('Dana');
+  const suiteCreated = page.waitForResponse((response) => response.url().endsWith('/api/v1/testing/suites') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create test suite' }).click();
+  const suiteResponse = await suiteCreated;
+  expect(suiteResponse.status()).toBe(201);
+  const suite = await suiteResponse.json();
+  expect(suite).toMatchObject({ name: suiteName, applicationId: application.id, approval: 'Draft' });
+  await expect(page.getByRole('link', { name: suiteName })).toBeVisible();
+
+  await page.getByLabel('Test name').fill(assetName);
+  await expect(page.getByLabel('Asset application')).toHaveValue(application.id);
+  await page.getByLabel('Asset suite').selectOption(suite.id);
+  await page.getByLabel('Test owner').fill('Dana');
+  await page.getByLabel('Linked story').fill('STORY-JOURNEY');
+  const assetCreated = page.waitForResponse((response) => response.url().endsWith('/api/v1/testing/test-assets') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create test asset' }).click();
+  const assetResponse = await assetCreated;
+  expect(assetResponse.status()).toBe(201);
+  expect(await assetResponse.json()).toMatchObject({ name: assetName, applicationId: application.id, suiteId: suite.id });
+  await expect(page.getByRole('row').filter({ hasText: assetName })).toBeVisible();
+
+  await page.getByRole('link', { name: /Manage schedules for this scope/ }).click();
+  await expect(page.getByLabel('Application', { exact: true })).toHaveValue(application.id);
+  await page.getByLabel('Schedule name').fill(scheduleName);
+  await page.getByLabel('Test suite', { exact: true }).selectOption(suite.id);
+  const scheduleCreated = page.waitForResponse((response) => response.url().endsWith('/api/v1/testing/schedules') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create schedule' }).click();
+  const scheduleResponse = await scheduleCreated;
+  expect(scheduleResponse.status()).toBe(201);
+  expect(await scheduleResponse.json()).toMatchObject({ name: scheduleName, applicationId: application.id, suiteId: suite.id });
+  await expect(page.getByRole('row').filter({ hasText: scheduleName })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('row').filter({ hasText: scheduleName })).toContainText(suiteName);
+  await page.getByRole('row').filter({ hasText: scheduleName }).getByRole('link', { name: suiteName }).click();
+  await expect(page.getByRole('heading', { name: suiteName })).toBeVisible();
+  await expect(page.getByText(new RegExp(assetName))).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('a new suite links to a matching existing release', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const name = `Release regression ${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  await page.goto('/hth/tests?applicationId=APP-101');
+  await expect(page.getByLabel('Suite application')).toHaveValue('APP-101');
+  await expect(page.getByLabel('Suite linked release').locator('option[value="REL-301"]')).toBeAttached();
+  await page.getByLabel('Suite name').fill(name);
+  await page.getByLabel('Suite owner').fill('Dana');
+  await page.getByLabel('Suite linked release').selectOption('REL-301');
+  const created = page.waitForResponse((response) => response.url().endsWith('/api/v1/testing/suites') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create test suite' }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const suite = await response.json();
+  expect(suite).toMatchObject({ name, applicationId: 'APP-101', releaseId: 'REL-301' });
+  await expect(page.getByRole('link', { name })).toBeVisible();
+  await page.getByRole('link', { name, exact: true }).click();
+  const release = page.getByRole('link', { name: /REL-301/ });
+  await expect(release).toHaveAttribute('href', '/releases/REL-301');
+  await release.click();
+  await expect(page).toHaveURL(/\/releases\/REL-301$/);
+  await expect(page.getByRole('heading', { name: 'Claims 24.4' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('linked inventory and persistent schedule journey', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -12,8 +116,10 @@ test('linked inventory and persistent schedule journey', async ({ page }) => {
   await page.getByRole('link', { name: 'Claims regression suite' }).click();
   await expect(page.getByText('Claims core journey')).toBeVisible();
   await page.getByRole('link', { name: 'EX-501' }).click();
-  await expect(page.getByText('Sample log reference · no external connection')).toBeVisible();
+  await expect(page.getByRole('row').filter({ hasText: 'TC-1000' })).toContainText('Fictional log metadata; no file is connected.');
   await page.getByRole('link', { name: 'Test Cases', exact: true }).click();
+  await page.getByLabel('Testing application scope').selectOption('APP-101');
+  await expect(page.getByLabel('Asset suite').locator('option[value="SUITE-201"]')).toBeAttached();
   const assetName = `Claims API coverage ${Date.now()}`;
   await page.getByLabel('Test name').fill(assetName);
   await page.getByLabel('Asset application').selectOption('APP-101');
@@ -34,6 +140,8 @@ test('linked inventory and persistent schedule journey', async ({ page }) => {
   await expect(assetRow.getByText('Active / Approved')).toBeVisible();
   await page.getByRole('link', { name: 'Executions', exact: true }).first().click();
   await page.getByRole('link', { name: 'Manage schedules' }).click();
+  await page.getByLabel('Testing application scope').selectOption('APP-101');
+  await expect(page.getByLabel('Test suite', { exact: true }).locator('option[value="SUITE-201"]')).toBeAttached();
   const name = `Nightly claims ${Date.now()}`;
   await page.getByLabel('Schedule name').fill(name);
   await page.getByLabel('Application', { exact: true }).selectOption('APP-101');
@@ -55,7 +163,63 @@ test('linked inventory and persistent schedule journey', async ({ page }) => {
   await page.getByLabel('Demo persona').selectOption('Read Only User');
   await page.getByRole('button', { name: 'HTH' }).click();
   await page.getByRole('link', { name: 'Schedules', exact: true }).click();
+  await page.getByLabel('Testing application scope').selectOption('APP-101');
   await expect(page.getByRole('button', { name: 'Create schedule' })).toBeDisabled();
   await expect(page.getByRole('row').filter({ hasText: name }).getByRole('button', { name: 'resume' })).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test('import reports conflicts and persists asset version history', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const name = `Imported asset ${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const entry = { name, applicationId: 'APP-101', suiteId: 'SUITE-201', type: 'API', automation: 'Manual', owner: 'Dana', priority: 'High', requirement: 'STORY-JOURNEY' };
+  await page.goto('/hth/tests?applicationId=APP-101');
+  await page.getByLabel('Import file').setInputFiles({ name: 'assets.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([entry, entry, { ...entry, name: '' }])) });
+  const imported = page.waitForResponse((response) => response.url().endsWith('/testing/test-assets/import') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Import test assets' }).click();
+  const response = await imported;
+  expect(response.status()).toBe(200);
+  const result = await response.json();
+  expect(result.results.map((item) => item.status)).toEqual(['created', 'conflict', 'invalid']);
+  await expect(page.getByText('1 of 3 entries imported.')).toBeVisible();
+  await expect(page.getByText(/Entry 2: conflict/)).toBeVisible();
+  await page.getByRole('button', { name: `Version history for ${name}` }).click();
+  await expect(page.getByText('Version 1 · import')).toBeVisible();
+  await page.getByRole('button', { name: 'Close history' }).click();
+  const row = page.getByRole('row').filter({ hasText: name });
+  await row.getByRole('button', { name: 'approve' }).click();
+  await expect(row).toContainText('Active / Approved');
+  await page.reload();
+  await page.getByRole('button', { name: `Version history for ${name}` }).click();
+  await expect(page.getByText('Version 2 · approve')).toBeVisible();
+  await expect(page.getByText('Version 1 · import')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('execution detail renders real result responses and navigates to the suite', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const resultsResponse = page.waitForResponse((response) => response.url().includes('/testing/executions/EX-505/results?') && response.status() === 200);
+  const buildsResponse = page.waitForResponse((response) => response.url().includes('/testing/executions/EX-505/builds?') && response.status() === 200);
+  await page.goto('/executions/EX-505');
+  const results = await (await resultsResponse).json();
+  const builds = await (await buildsResponse).json();
+  expect(results.items.length).toBeGreaterThan(0);
+  expect(builds.total).toBeGreaterThanOrEqual(20);
+  const failed = results.items.find((item) => item.status === 'FAILED');
+  expect(failed).toBeTruthy();
+  await expect(page.getByRole('row').filter({ hasText: failed.testKey })).toContainText(failed.errorDescription);
+  await expect(page.getByRole('row').filter({ hasText: failed.testKey })).toContainText(failed.evidence[0].reference);
+  await expect(page.getByLabel('Build history chart')).toContainText(builds.items[0].build);
+  const filtered = page.waitForResponse((response) => response.url().includes('/results?') && response.url().includes('status=FAILED') && response.status() === 200);
+  await page.getByLabel('Result status').selectOption('FAILED');
+  expect((await (await filtered).json()).total).toBe(1);
+  await expect(page.getByRole('row').filter({ hasText: failed.testKey })).toBeVisible();
+  await page.getByRole('link', { name: /Identity security suite|SUITE-205/ }).click();
+  await expect(page).toHaveURL(/\/test-suites\/SUITE-205$/);
+  await expect(page.getByRole('heading', { name: 'Identity security suite' })).toBeVisible();
   expect(errors).toEqual([]);
 });

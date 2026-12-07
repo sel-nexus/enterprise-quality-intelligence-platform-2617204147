@@ -100,10 +100,18 @@ export default function Applications() {
             <div><strong>Owner</strong><p>{app.owner}</p></div>
             <div><strong>Criticality / quality score</strong><p>{app.criticality} / {app.score || 'Not assessed'}</p></div>
             <div><strong>Technology stack</strong><p>{app.technology}</p></div>
-            <div><strong>Environment mapping</strong><p>{app.environment}</p></div>
-            <div><strong>Release history</strong><p>{app.release}</p></div>
+            <div><strong>Environment mapping</strong><p>{app.environment} (unlinked sample label)</p><p><Link to={`/environments?applicationId=${encodeURIComponent(app.id)}`}>View linked environments</Link></p></div>
+            <div><strong>Release history</strong><p>{app.release} (unlinked sample label)</p></div>
             <div><strong>Governance compliance</strong><p>{app.governance}</p></div>
             <div><strong>Test repository coverage</strong><p>{linksLoading ? 'Loading…' : linksError ? 'Unavailable' : `${tests.length} linked test cases`}</p></div>
+          </div>
+        </Panel>
+        <Panel title="Application Master context" className="detail-panel" subtitle="Browse fictional linked context for this application.">
+          <div className="operations-list">
+            <p><Link to={`/applications/apis-services?application=${encodeURIComponent(app.id)}`}>APIs &amp; Services</Link> · browse linked records</p>
+            <p><Link to={`/applications/technologies?application=${encodeURIComponent(app.id)}`}>Technologies &amp; Frameworks</Link> · recorded stack</p>
+            <p><Link to={`/applications/dependencies?application=${encodeURIComponent(app.id)}`}>Dependencies</Link> · browse linked records</p>
+            <p><Link to={`/applications/ownership?application=${encodeURIComponent(app.id)}`}>Ownership &amp; Contacts</Link> · browse linked records</p>
           </div>
         </Panel>
         {linksLoading && <p role="status">Loading linked testing records…</p>}
@@ -122,7 +130,7 @@ export default function Applications() {
 
   const filters = Object.fromEntries(['search', 'capability', 'lifecycle', 'criticality', 'quality'].map((key) => [key, params.get(key) || '']));
   const visible = filterApplications(items, { ...filters, segment: workspace.segment === 'All segments' ? 'All' : workspace.segment });
-  const fields = [['capability', 'Business Capability'], ['lifecycle', 'Lifecycle Stage'], ['criticality', 'Criticality']];
+  const fields = [['capability', 'Capability filter'], ['lifecycle', 'Lifecycle Stage'], ['criticality', 'Criticality']];
   return (
     <div className="content-wrap">
       <div className="breadcrumbs">PLATFORM / APPLICATION MASTER</div>

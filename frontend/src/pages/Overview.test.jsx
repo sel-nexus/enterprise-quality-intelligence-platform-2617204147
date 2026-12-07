@@ -13,6 +13,9 @@ describe('overview experience', () => {
   it('displays every executive indicator and filters linked examples without recalculating metrics', async () => {
     const user = userEvent.setup();
     render(<App />);
+    expect(screen.getByLabelText('Segment', { exact: true })).toHaveAttribute('aria-label', 'Segment');
+    expect(screen.getByLabelText('Application', { exact: true })).toHaveAttribute('aria-label', 'Application');
+    expect(screen.getByLabelText('Environment', { exact: true })).toHaveAttribute('aria-label', 'Environment');
     for (const metric of metrics) expect(screen.getAllByText(metric.label).length).toBeGreaterThan(0);
     await user.selectOptions(screen.getByLabelText('Risk Level'), 'High');
     expect(screen.getByText('Maya Patel')).toBeInTheDocument();
@@ -163,6 +166,7 @@ describe('quality API screens', () => {
       stories: [], features: [], defects: [], testCases: [], evidence: [], history: [], postDeployment: {},
     };
     vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (url.includes('/suites?')) return { ok: true, status: 200, json: async () => ({ items: [], total: 0 }) };
       if (options.method === 'POST') {
         const payload = JSON.parse(options.body);
         record = { ...record, reviewStatus: payload.decision, history: [{ type: 'Review', ...payload, at: 'today' }] };
